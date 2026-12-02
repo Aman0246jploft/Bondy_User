@@ -511,6 +511,7 @@ function EventDetailsContent() {
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [ticketQtys, setTicketQtys] = useState({});
+  const [expandedDetails, setExpandedDetails] = useState(false);
 
   useEffect(() => {
     try {
@@ -1166,7 +1167,7 @@ function EventDetailsContent() {
 
           {/* Mobile title overlay */}
           <div className="bd-hero-ttl" style={{ position: "absolute", left: 16, right: 16, bottom: 18 }}>
-            <h1 style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: 24, fontWeight: 700, lineHeight: 1.18, letterSpacing: "-.02em", color: "var(--bd-white)", textShadow: "0 2px 14px rgba(0,0,0,.6)" }}>
+            <h1 style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: 24, fontWeight: 700, lineHeight: 1.18, letterSpacing: "-.02em", color: "var(--bd-white)", textShadow: "0 2px 14px rgba(0,0,0,.6)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
               {event.eventTitle}
             </h1>
           </div>
@@ -1180,9 +1181,9 @@ function EventDetailsContent() {
 
             {/* Desktop Title Block */}
             <div className="bd-titleblock" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20 }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                  <h1 className="bd-h1" style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: "clamp(28px, 2.55vw, 32px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", color: "var(--bd-white)", maxWidth: "22ch" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0, flex: "1 1 auto" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", minWidth: 0 }}>
+                  <h1 className="bd-h1" style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: "clamp(28px, 2.55vw, 32px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", color: "var(--bd-white)", maxWidth: "100%", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                     {event.eventTitle}
                   </h1>
                   {isPastEvent && (
@@ -1433,8 +1434,8 @@ function EventDetailsContent() {
             {event.shortdesc && (
               <section>
                 <h2 className="bd-h3">{t("evtOverview")}</h2>
-                <div className="bd-card">
-                  <p className="bd-body">{event.shortdesc}</p>
+                <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
+                  <p className="bd-body" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere", wordBreak: "break-word" }}>{event.shortdesc}</p>
                 </div>
               </section>
             )}
@@ -1444,9 +1445,40 @@ function EventDetailsContent() {
               <section>
                 <h2 className="bd-h3">{t("evtDetails")}</h2>
                 <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
-                  <p className="bd-body" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere", wordBreak: "break-word" }}>
+                  <p
+                    className="bd-body bd-more"
+                    style={{
+                      whiteSpace: "pre-line",
+                      overflowWrap: "anywhere",
+                      wordBreak: "break-word",
+                      maxHeight: expandedDetails ? "none" : 120,
+                      overflow: "hidden",
+                      position: "relative",
+                      transition: "max-height 300ms ease",
+                    }}
+                  >
                     {event.longdesc}
                   </p>
+                  {event.longdesc.length > 200 && (
+                    <button
+                      type="button"
+                      className="bd-morebtn"
+                      onClick={() => setExpandedDetails((prev) => !prev)}
+                      style={{
+                        marginTop: 10,
+                        padding: 0,
+                        border: "none",
+                        background: "none",
+                        fontFamily: "var(--bd-font-ui)",
+                        fontSize: 14,
+                        fontWeight: 600,
+                        color: "var(--acc-bright)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {expandedDetails ? t("pdShowLess") : t("pdReadMore")}
+                    </button>
+                  )}
                 </div>
               </section>
             )}
