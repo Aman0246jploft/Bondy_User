@@ -394,7 +394,6 @@ function HeroCarousel({ slides, loading, language, t }) {
     const pos = ring(i, null, 0);
     rail.style.transition = "none";
     rail.style.transform = `translate3d(${offset(pos)}px,0,0)`;
-    void rail.offsetWidth;
     basePosRef.current = pos;
   }, [count, ring, offset]);
 
@@ -441,8 +440,15 @@ function HeroCarousel({ slides, loading, language, t }) {
     };
     window.addEventListener("resize", onResize);
     let ro;
+    let firstRo = true;
     if (typeof ResizeObserver === "function" && railRef.current?.parentNode) {
-      ro = new ResizeObserver(onResize);
+      ro = new ResizeObserver(() => {
+        if (firstRo) {
+          firstRo = false;
+          return;
+        }
+        onResize();
+      });
       ro.observe(railRef.current.parentNode);
     }
     return () => {

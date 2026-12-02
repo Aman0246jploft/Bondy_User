@@ -3760,3 +3760,12 @@ footer.bd-footer .bd-footer-link {
   background-color: var(--bd-ink-800, #1A1A1A) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
+
+/* Defer offscreen layout/paint for below-the-fold homepage sections */
+#courses,
+#thisweekend,
+#organizers,
+#partner {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
