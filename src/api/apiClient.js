@@ -1,5 +1,8 @@
 import axios from "axios";
-import { translations } from "@/context/translations";
+import toast from "react-hot-toast";
+import { toTitleCase, deepCapitalizeTitles } from "@/utils/titleCase";
+
+export { toTitleCase, deepCapitalizeTitles };
 
 const apiClient = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -24,16 +27,39 @@ apiClient.interceptors.request.use(
     }
 );
 
-import toast from "react-hot-toast";
-import { backendMessages } from "@/utils/backendMessages";
+let cachedBackendMessages = null;
+let cachedMnToEnBackend = null;
+let cachedTranslations = null;
+let localizationMapsPromise = null;
 
-const mongolianToEnglishBackend = {};
-if (backendMessages) {
-    Object.entries(backendMessages).forEach(([enMsg, mnMsg]) => {
-        if (mnMsg && enMsg) {
-            mongolianToEnglishBackend[mnMsg] = enMsg;
-        }
-    });
+async function ensureLocalizationMaps() {
+    if (cachedBackendMessages && cachedMnToEnBackend && cachedTranslations) return;
+    if (!localizationMapsPromise) {
+        localizationMapsPromise = Promise.all([
+            import("@/utils/backendMessages"),
+            import("@/context/translations/mn"),
+            import("@/context/translations/en"),
+        ]).then(([bmMod, mnMod, enMod]) => {
+            const bm = bmMod.backendMessages || {};
+            const reverse = {};
+            Object.entries(bm).forEach(([enMsg, mnMsg]) => {
+                if (mnMsg && enMsg) {
+                    reverse[mnMsg] = enMsg;
+                }
+            });
+            cachedBackendMessages = bm;
+            cachedMnToEnBackend = reverse;
+            cachedTranslations = {
+                mn: mnMod.mn || {},
+                en: enMod.en || {},
+            };
+        }).catch(() => {
+            cachedBackendMessages = cachedBackendMessages || {};
+            cachedMnToEnBackend = cachedMnToEnBackend || {};
+            cachedTranslations = cachedTranslations || { mn: {}, en: {} };
+        });
+    }
+    return localizationMapsPromise;
 }
 
 export const localizeMessage = (message) => {
@@ -47,8 +73,12 @@ export const localizeMessage = (message) => {
         lang = "mn";
     }
 
+    const translationsMap = cachedTranslations || {};
+    const backendMessages = cachedBackendMessages || {};
+    const mongolianToEnglishBackend = cachedMnToEnBackend || {};
+
     // 1. Direct translation key match in UI translations
-    if (translations[lang] && translations[lang][message]) return translations[lang][message];
+    if (translationsMap[lang] && translationsMap[lang][message]) return translationsMap[lang][message];
 
     // 2. If target language is English
     if (lang === "en") {
@@ -58,11 +88,11 @@ export const localizeMessage = (message) => {
                 return message.replace(mnKey, enVal);
             }
         }
-        const mnEntries = Object.entries(translations.mn || {});
+        const mnEntries = Object.entries(translationsMap.mn || {});
         const foundMn = mnEntries.find(([, v]) => v === message);
         if (foundMn) {
             const key = foundMn[0];
-            return translations.en?.[key] || message;
+            return translationsMap.en?.[key] || message;
         }
     }
 
@@ -74,83 +104,27 @@ export const localizeMessage = (message) => {
                 return message.replace(enKey, mnVal);
             }
         }
-        const enEntries = Object.entries(translations.en || {});
+        const enEntries = Object.entries(translationsMap.en || {});
         const foundEn = enEntries.find(([, v]) => v === message);
         if (foundEn) {
             const key = foundEn[0];
-            return translations.mn?.[key] || message;
+            return translationsMap.mn?.[key] || message;
         }
     }
 
     return message;
 };
 
-const TITLE_KEYS = new Set([
-    "eventTitle",
-    "courseTitle",
-    "title",
-    "titleMn",
-    "eventName",
-    "courseName",
-    "ticketTitle",
-    "ticketName",
-    "bookingTitle",
-    "entityTitle",
-    "entityName",
-    "name",
-    "fullName",
-    "businessName",
-    "categoryName",
-    "venue",
-    "venueName",
-]);
+export const localizeMessageAsync = async (message) => {
+    if (!message || typeof message !== "string") return message;
+    await ensureLocalizationMaps();
+    return localizeMessage(message);
+};
 
-export function toTitleCase(str) {
-    if (!str || typeof str !== "string") return str;
-    const trimmed = str.trim();
-    if (
-        trimmed.startsWith("http://") ||
-        trimmed.startsWith("https://") ||
-        trimmed.startsWith("/") ||
-        trimmed.startsWith("data:") ||
-        trimmed.startsWith("<") ||
-        trimmed.includes("@") ||
-        /^[0-9a-fA-F]{24}$/.test(trimmed) ||
-        /^\d{4}-\d{2}-\d{2}/.test(trimmed)
-    ) {
-        return str;
-    }
-    return str.replace(/(?:^|[\s\-\/\(\[\'\"\u2018\u201c])\S/g, (char) => char.toUpperCase());
-}
-
-export function deepCapitalizeTitles(obj, seen = new WeakSet()) {
-    if (!obj || typeof obj !== "object") return obj;
-    if (seen.has(obj)) return obj;
-    seen.add(obj);
-
-    if (Array.isArray(obj)) {
-        for (let i = 0; i < obj.length; i++) {
-            obj[i] = deepCapitalizeTitles(obj[i], seen);
-        }
-        return obj;
-    }
-
-    for (const key of Object.keys(obj)) {
-        const val = obj[key];
-        if (typeof val === "string") {
-            if (TITLE_KEYS.has(key)) {
-                obj[key] = toTitleCase(val);
-            }
-        } else if (typeof val === "object" && val !== null) {
-            obj[key] = deepCapitalizeTitles(val, seen);
-        }
-    }
-
-    return obj;
-}
+// Title-casing helpers imported cleanly from @/utils/titleCase
 
 apiClient.interceptors.response.use(
-    (response) => {
+    async (response) => {
         const skipToast = response.config?.skipToast;
         const rawMsg = response.data?.message || "";
         const isAccountDisabled =
@@ -178,8 +152,8 @@ apiClient.interceptors.response.use(
 
             if (!skipToast) {
                 const displayMsg = isAccountDisabled
-                    ? localizeMessage("This account has been deactivated.")
-                    : localizeMessage(rawMsg || "Invalid or expired token");
+                    ? await localizeMessageAsync("This account has been deactivated.")
+                    : await localizeMessageAsync(rawMsg || "Invalid or expired token");
                 toast.error(displayMsg, { id: "auth-status-toast" });
             }
 
@@ -207,8 +181,8 @@ apiClient.interceptors.response.use(
                 }
             } else if (response.data?.status === false && response.data?.message) {
                 const displayMsg = isAccountDisabled
-                    ? localizeMessage("This account has been deactivated.")
-                    : localizeMessage(response.data.message);
+                    ? await localizeMessageAsync("This account has been deactivated.")
+                    : await localizeMessageAsync(response.data.message);
                 toast.error(displayMsg, { id: "auth-status-toast" });
             }
         }
@@ -217,7 +191,7 @@ apiClient.interceptors.response.use(
         }
         return response.data;
     },
-    (error) => {
+    async (error) => {
         const skipToast = error.config?.skipToast;
         const message = error.response?.data?.message || error.message || "Something went wrong";
         const code = error.response?.data?.code;
@@ -240,8 +214,8 @@ apiClient.interceptors.response.use(
 
         if (!skipToast) {
             const displayMsg = isAccountDisabled
-                ? localizeMessage("This account has been deactivated.")
-                : localizeMessage(message);
+                ? await localizeMessageAsync("This account has been deactivated.")
+                : await localizeMessageAsync(message);
             toast.error(displayMsg, { id: "auth-status-toast" });
         }
 
