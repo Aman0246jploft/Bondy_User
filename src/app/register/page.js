@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import Link from "next/link";
 import React, { useEffect, useRef, useState, Suspense } from "react";
 import LanguageSelector from "@/components/LanguageSelector";

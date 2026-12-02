@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";

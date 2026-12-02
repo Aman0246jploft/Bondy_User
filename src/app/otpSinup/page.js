@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 

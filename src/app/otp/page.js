@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import React, { useState, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import authApi from "@/api/authApi";

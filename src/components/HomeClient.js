@@ -77,7 +77,7 @@ function SafeBg({ src, alt = "", className, style, children }) {
         src={bg}
         alt={alt}
         fill
-        quality={75}
+        quality={60}
         sizes="(max-width: 640px) 240px, 280px"
         unoptimized={!isOptimizableImageSrc(bg)}
         style={{
@@ -118,7 +118,7 @@ function HeroSlideBg({ src, alt = "", priority = false }) {
         fill
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
-        quality={75}
+        quality={65}
         sizes="(max-width: 768px) 92vw, 960px"
         unoptimized={!isOptimizableImageSrc(imgSrc)}
         style={{
