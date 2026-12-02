@@ -1434,7 +1434,7 @@ function ProfileContent() {
 
             {isSelf && (
               <Link
-                href="/Account#profile"
+                href={(currentUserRole || userProfile?.role) === "ORGANIZER" ? "/OrganizerPersonalInfo" : "/Personalinfo"}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
