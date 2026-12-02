@@ -1251,110 +1251,17 @@ function ProfileContent() {
                 </p>
               )}
 
-              {/* Stats badges */}
-              <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginTop: 8, fontSize: 13, color: "var(--bd-gray-400)" }}>
-                {/* Followers */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFollowSheetTab("followers");
-                    setShowFollowSheet(true);
-                  }}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    padding: 0,
-                    cursor: "pointer",
-                    color: "var(--bd-gray-400)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    fontSize: 13,
-                    transition: "color 150ms ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--bd-white)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "var(--bd-gray-400)")}
-                >
-                  <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
-                    {(userProfile?.totalFollowers || 0).toLocaleString()}
-                  </strong>{" "}
-                  {t("followers") || "Дагагчид"}
-                </button>
-
-                <span>·</span>
-
-                {/* Following */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFollowSheetTab("following");
-                    setShowFollowSheet(true);
-                  }}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    padding: 0,
-                    cursor: "pointer",
-                    color: "var(--bd-gray-400)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    fontSize: 13,
-                    transition: "color 150ms ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--bd-white)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "var(--bd-gray-400)")}
-                >
-                  <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
-                    {(userProfile?.totalFollowing || 0).toLocaleString()}
-                  </strong>{" "}
-                  {t("following") || "Дагаж буй"}
-                </button>
-
-                {/* Events Hosted if organizer */}
-                {userProfile?.role === "ORGANIZER" && userProfile?.totalEventsHosted > 0 && (
-                  <>
-                    <span>·</span>
-                    <span>
-                      <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
-                        {userProfile.totalEventsHosted}
-                      </strong>{" "}
-                      {t("eventsHosted") || "Зохион байгуулсан арга хэмжээ"}
-                    </span>
-                  </>
-                )}
-
-                {/* Rating if organizer */}
-                {userProfile?.role === "ORGANIZER" && (
-                  <>
-                    <span>·</span>
-                    <button
-                      type="button"
-                      onClick={() => setShowReviewModal(true)}
-                      style={{
-                        background: "none",
-                        border: "none",
-                        padding: 0,
-                        cursor: "pointer",
-                        color: "var(--bd-gray-400)",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 4,
-                        fontSize: 13,
-                        transition: "color 150ms ease",
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--bd-white)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--bd-gray-400)")}
-                    >
-                      <span style={{ color: "#FBBF24" }}>★</span>
-                      <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
-                        {userProfile?.averageRating || 0}/5
-                      </strong>{" "}
-                      ({userProfile?.reviewCount || 0})
-                    </button>
-                  </>
-                )}
-              </div>
+              {/* Stats badges (followers, following & review rating hidden for launch without removing functionality) */}
+              {userProfile?.role === "ORGANIZER" && userProfile?.totalEventsHosted > 0 && (
+                <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginTop: 8, fontSize: 13, color: "var(--bd-gray-400)" }}>
+                  <span>
+                    <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
+                      {userProfile.totalEventsHosted}
+                    </strong>{" "}
+                    {t("eventsHosted") || "Зохион байгуулсан арга хэмжээ"}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -1577,7 +1484,7 @@ function ProfileContent() {
                 color: "var(--bd-white, #FFFFFF)",
               }}
             >
-              {t("aboutMe") || "Миний тухай"}
+              {language === "mn" ? "Танилцуулга" : (t("aboutMe") || "About me")}
             </h2>
             <p
               className="bd-intro"
@@ -1664,7 +1571,9 @@ function ProfileContent() {
             items,
             isPast = false,
             emptyText,
-          }) => (
+          }) => {
+            if (!items || items.length === 0) return null;
+            return (
             <section style={{ marginTop: "clamp(40px, 4vw, 58px)" }}>
               <div
                 style={{
@@ -1723,31 +1632,16 @@ function ProfileContent() {
                 )}
               </div>
 
-              {items && items.length > 0 ? (
-                <CarouselRail
-                  items={items}
-                  isPast={isPast}
-                  language={language}
-                  onFavToggle={!isPast ? handleFavoriteToggle : undefined}
-                  favorites={favorites}
-                />
-              ) : (
-                <div
-                  style={{
-                    padding: "36px 20px",
-                    borderRadius: 20,
-                    background: "var(--bd-ink-850, #161616)",
-                    border: "1px solid var(--bd-border, rgba(255,255,255,.08))",
-                    textAlign: "center",
-                    color: "var(--bd-gray-500)",
-                    fontSize: 14.5,
-                  }}
-                >
-                  {emptyText}
-                </div>
-              )}
+              <CarouselRail
+                items={items}
+                isPast={isPast}
+                language={language}
+                onFavToggle={!isPast ? handleFavoriteToggle : undefined}
+                favorites={favorites}
+              />
             </section>
           );
+          };
 
           if (hasEvents && hasCourses) {
             return (
@@ -1766,20 +1660,18 @@ function ProfileContent() {
                   isPast: false,
                   emptyText: t("noUpcomingCoursesScheduled") || (language === "mn" ? "Одоогоор товлосон сургалт алга." : "No upcoming courses scheduled at this moment."),
                 })}
-                {(pastEvents.length > 0 || pastCourses.length === 0) &&
-                  renderSection({
-                    title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн арга хэмжээнүүд" : "Past Events"),
-                    items: pastEvents,
-                    isPast: true,
-                    emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Одоогоор болж өнгөрсөн арга хэмжээ алга." : "No past events recorded yet."),
-                  })}
-                {pastCourses.length > 0 &&
-                  renderSection({
-                    title: t("pastCourses") || (language === "mn" ? "Өнгөрсөн сургалтууд" : "Past Courses"),
-                    items: pastCourses,
-                    isPast: true,
-                    emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Одоогоор дууссан сургалт алга." : "No past courses recorded yet."),
-                  })}
+                {renderSection({
+                  title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн арга хэмжээнүүд" : "Past Events"),
+                  items: pastEvents,
+                  isPast: true,
+                  emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Одоогоор болж өнгөрсөн арга хэмжээ алга." : "No past events recorded yet."),
+                })}
+                {renderSection({
+                  title: t("pastCourses") || (language === "mn" ? "Өнгөрсөн сургалтууд" : "Past Courses"),
+                  items: pastCourses,
+                  isPast: true,
+                  emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Одоогоор дууссан сургалт алга." : "No past courses recorded yet."),
+                })}
               </>
             );
           }

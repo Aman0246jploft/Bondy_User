@@ -1,7 +1,7 @@
 "use client";
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { toast } from "react-hot-toast";
-import apiClient, { localizeMessage } from "@/api/apiClient";
+import apiClient, { localizeMessageAsync } from "@/api/apiClient";
 
 const SocketContext = createContext();
 
@@ -88,9 +88,9 @@ export const SocketProvider = ({ children }) => {
                     console.error("Socket connection error:", err);
                 });
 
-                socketInstance.on("force_logout", (data) => {
+                socketInstance.on("force_logout", async (data) => {
                     const msg = data?.message || "This account has been deactivated.";
-                    toast.error(localizeMessage(msg), { id: "force-logout-toast" });
+                    toast.error(await localizeMessageAsync(msg), { id: "force-logout-toast" });
                     localStorage.removeItem("token");
                     localStorage.removeItem("userProfile");
                     localStorage.removeItem("registerEmail");

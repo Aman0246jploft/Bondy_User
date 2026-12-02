@@ -17,6 +17,7 @@ import InteractiveMapStage from "../../components/InteractiveMapStage";
 import { useUserLocation } from "@/utils/locationHelper";
 import { formatCategoryName } from "@/utils/formatHelper";
 import GlobalLoader from "@/components/GlobalLoader";
+import { isWithinThisWeekendUB } from "@/utils/homeData";
 
 // Helper for distance in km using Haversine formula
 function calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -632,9 +633,9 @@ function ProgramsListingContent() {
   useEffect(() => {
     const fetchCats = async () => {
       try {
-        const res = await categoryApi.getCategories({ limit: 100 });
+        const res = await categoryApi.getCategories({ type: "course", limit: 100 });
         const cats = res?.data?.categories || [];
-        const courseCats = cats
+        const courseCats = cats.filter((c) => c?.type?.toLowerCase() === "course");
         if (courseCats.length > 0) {
           const list = courseCats.map((c) => ({
             key: c._id,
@@ -913,6 +914,10 @@ function ProgramsListingContent() {
       return item.date >= customDateFrom && item.date <= customDateTo;
     }
 
+    if (selectedDateKey === "weekend") {
+      return isWithinThisWeekendUB(item.raw || item);
+    }
+
     if (!item.date) return false;
     const itemDate = new Date(item.date);
     if (isNaN(itemDate.getTime())) return true;
@@ -929,10 +934,6 @@ function ProgramsListingContent() {
     }
     if (selectedDateKey === "tomorrow") {
       return item.date === tomStr;
-    }
-    if (selectedDateKey === "weekend") {
-      const day = itemDate.getDay();
-      return day === 0 || day === 6; // Sunday or Saturday
     }
     if (selectedDateKey === "week") {
       const in7Days = new Date(now);

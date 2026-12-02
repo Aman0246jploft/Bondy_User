@@ -12,8 +12,8 @@ import { getFullImageUrl } from "@/utils/imageHelper";
 import { formatTime } from "@/utils/timeHelper";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FAQ from "@/components/FAQ";
 import ShareSheet from "@/components/ShareSheet";
+import { formatCourseStartDate } from "@/utils/homeData";
 import { useUserLocation, extractCoordinates, calcDistanceKm, formatDistance } from "@/utils/locationHelper";
 import GlobalLoader from "@/components/GlobalLoader";
 import LocationPreviewMap from "@/components/LocationPreviewMap";
@@ -1683,8 +1683,7 @@ function ProgramDetailsContent() {
                 const isFav = !!favorites[sim._id];
                 const simPoster = sim.posterImage?.[0] ? getFullImageUrl(sim.posterImage[0]) : FALLBACK_IMG;
                 const simPriceText = formatPrice(sim.price);
-                const simSchedLine = (language === "mn" ? sim.durationTranslation : sim.duration) ||
-                  (sim.batches?.[0]?.days ? `${sim.batches[0].days.join(", ")}` : (language === "en" ? "Course" : "Сургалт"));
+                const simSchedLine = formatCourseStartDate(sim.startDate || sim.currentSchedule?.startDate, language);
                 const simOrgName = sim.createdBy ? `${sim.createdBy.firstName || ""} ${sim.createdBy.lastName || ""}`.trim() : (language === "en" ? "Bondy Academy" : "Бонди Академи");
 
                 return (
@@ -1779,7 +1778,6 @@ function ProgramDetailsContent() {
         language={language}
       />
 
-      <FAQ />
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} url={shareUrl} />
       <Footer />
     </div>

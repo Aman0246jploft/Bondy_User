@@ -1280,7 +1280,7 @@ function EventDetailsContent() {
                     {t("location")}
                   </b>
                   <span style={{ fontSize: 14, lineHeight: 1.45, color: "var(--bd-gray-400)" }}>
-                    {fullVenue}
+                    {event?.venueName || event?.venueAddress?.city || t("defaultVenueCity")}
                   </span>
                 </span>
               </div>

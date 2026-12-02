@@ -1,6 +1,20 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { translations } from "./translations";
+import { mn as mnTranslations } from "./translations/mn";
+
+const loadedTranslations = { mn: mnTranslations };
+let enLoadPromise = null;
+
+function loadEnglishTranslations() {
+  if (loadedTranslations.en) return Promise.resolve(loadedTranslations.en);
+  if (!enLoadPromise) {
+    enLoadPromise = import("./translations/en").then((mod) => {
+      loadedTranslations.en = mod.en || mod.default?.en || {};
+      return loadedTranslations.en;
+    });
+  }
+  return enLoadPromise;
+}
 import userSettingApi from "@/api/userSettingApi";
 import toast from "react-hot-toast";
 
@@ -77,14 +91,22 @@ export const LanguageProvider = ({ children }) => {
     }
   }, []);
 
+  const [localeRevision, setLocaleRevision] = useState(0);
+
+  useEffect(() => {
+    if (language === "en" && !loadedTranslations.en) {
+      loadEnglishTranslations().then(() => setLocaleRevision((v) => v + 1));
+    }
+  }, [language]);
+
   const t = useCallback((key, params = {}) => {
-    let text = translations[language]?.[key] || translations["en"]?.[key] || key;
+    let text = loadedTranslations[language]?.[key] || loadedTranslations["en"]?.[key] || loadedTranslations["mn"]?.[key] || key;
     // Interpolate {variableName} placeholders with provided params
     Object.entries(params).forEach(([paramKey, paramValue]) => {
       text = text.replace(new RegExp(`\\{${paramKey}\\}`, 'g'), paramValue);
     });
     return text;
-  }, [language]);
+  }, [language, localeRevision]);
 
   const value = useMemo(() => ({
     language,
