@@ -3164,10 +3164,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding-left: 52px;
 }
 
-.pe-phone-input .pe-phone-country {
-  border: 0;
+.pe-phone-input .pe-phone-country,
+.pe-phone-input .flag-dropdown,
+.pe-phone-input .selected-flag {
+  border: 0 !important;
   border-radius: 13px 0 0 13px;
-  background: transparent;
+  background: transparent !important;
 }
 
 .pe-phone-input .flag-dropdown.open,

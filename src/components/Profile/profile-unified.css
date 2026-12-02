@@ -532,10 +532,12 @@
   padding-left: 52px;
 }
 
-.ac-phone-input .ac-phone-country {
-  border: 0;
+.ac-phone-input .ac-phone-country,
+.ac-phone-input .flag-dropdown,
+.ac-phone-input .selected-flag {
+  border: 0 !important;
   border-radius: 14px 0 0 14px;
-  background: transparent;
+  background: transparent !important;
 }
 
 .ac-phone-input .flag-dropdown.open,
