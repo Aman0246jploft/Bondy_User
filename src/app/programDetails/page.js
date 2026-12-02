@@ -133,7 +133,7 @@ function GalleryModal({ isOpen, onClose, items, initialIndex = 0, initialMode = 
                   <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
                   <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
                 </svg>
-                <span>{language === "en" ? "All Photos" : "Бүгд"}</span>
+                <span>{language === "en" ? "All Photos" : "Бүх зураг"}</span>
               </>
             ) : (
               <>
@@ -141,7 +141,7 @@ function GalleryModal({ isOpen, onClose, items, initialIndex = 0, initialMode = 
                   <rect x="3" y="3" width="18" height="18" rx="2" />
                   <circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                 </svg>
-                <span>{language === "en" ? "Slideshow" : "Слайд"}</span>
+                <span>{language === "en" ? "Slideshow" : "Зураг ээлжлэн үзэх"}</span>
               </>
             )}
           </button>
@@ -378,7 +378,7 @@ function GalleryModal({ isOpen, onClose, items, initialIndex = 0, initialMode = 
                         fontWeight: 600,
                       }}
                     >
-                      {language === "en" ? "Expand" : "Томруулах"}
+                      {language === "en" ? "Expand" : "Дэлгэх"}
                     </span>
                   </div>
                 )}
@@ -590,7 +590,7 @@ function ProgramDetailsContent() {
         if (isWishlisted) {
           const response = await wishlistApi.removeFromWishlist({ entityId: id });
           if (response?.status === true) {
-            toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites");
+            toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites");
             setIsWishlisted(false);
           }
         } else {
@@ -600,7 +600,7 @@ function ProgramDetailsContent() {
           });
           if (response?.status === true) {
             setIsWishlisted(true);
-            toast.success(language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites");
+            toast.success(language === "mn" ? "Хадгаллаа" : "Added to Favourites");
           }
         }
       } catch (error) {
@@ -619,8 +619,8 @@ function ProgramDetailsContent() {
         const next = { ...prev, [courseId]: !prev[courseId] };
         localStorage.setItem("bondy_favorites", JSON.stringify(next));
         toast.success(next[courseId]
-          ? (language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites")
-          : (language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites"));
+          ? (language === "mn" ? "Хадгаллаа" : "Added to Favourites")
+          : (language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites"));
         return next;
       });
       try {
@@ -890,7 +890,7 @@ function ProgramDetailsContent() {
     venueAddress?.address,
     venueAddress?.city,
     venueAddress?.state,
-  ].filter(Boolean).join(", ") || (language === "en" ? "Ulaanbaatar, Mongolia" : "Улаанбаатар, Монгол Улс");
+  ].filter(Boolean).join(", ") || (language === "en" ? "Ulaanbaatar, Mongolia" : "Улаанбаатар, Монгол");
 
   const googleMapsUrl = (venueAddress?.latitude && venueAddress?.longitude)
     ? `https://www.google.com/maps/search/?api=1&query=${venueAddress.latitude},${venueAddress.longitude}`
@@ -1186,7 +1186,7 @@ function ProgramDetailsContent() {
                   {mediaItems[0] && (
                     <div
                       onClick={() => openGalleryModal(0, "carousel")}
-                      title={language === "en" ? "Click to view photo" : "Томруулж харах"}
+                      title={language === "en" ? "Click to view photo" : "Зургийг дарж үзнэ үү"}
                       style={{
                         gridColumn: "span 2",
                         gridRow: "span 2",
@@ -1218,7 +1218,7 @@ function ProgramDetailsContent() {
                     <div
                       key={idx}
                       onClick={() => openGalleryModal(idx + 1, "carousel")}
-                      title={language === "en" ? "Click to view photo" : "Томруулж харах"}
+                      title={language === "en" ? "Click to view photo" : "Зургийг дарж үзнэ үү"}
                       style={{
                         borderRadius: 16,
                         overflow: "hidden",
@@ -1301,7 +1301,7 @@ function ProgramDetailsContent() {
               <div style={{ display: "flex", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
                 <div style={{ flex: 1, minWidth: 200, display: "flex", flexDirection: "column", gap: 6 }}>
                   <b style={{ fontSize: 16, fontWeight: 700, color: "var(--bd-white)" }}>
-                    {venueName || (language === "en" ? "Venue Location" : "Сургалтын байр")}
+                    {venueName || (language === "en" ? "Venue Location" : "Байршил")}
                   </b>
                   <span style={{ fontSize: 14, lineHeight: 1.5, color: "var(--bd-gray-400)" }}>
                     {fullVenue}
@@ -1396,7 +1396,7 @@ function ProgramDetailsContent() {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {language === "en" ? "View" : "Үзэх"}
+                    {language === "en" ? "View" : "Харах"}
                   </Link>
                 )}
               </div>
@@ -1440,7 +1440,7 @@ function ProgramDetailsContent() {
             {batches && batches.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}>
                 <span style={{ fontSize: 13, fontWeight: 700, color: "var(--bd-gray-400)" }}>
-                  {language === "en" ? "Available Batches" : "Сургалтын ээлж / Хуваарь"}
+                  {language === "en" ? "Available Batches" : "Бүртгүүлэх боломжтой ангиуд"}
                 </span>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 220, overflowY: "auto", paddingRight: 2 }}>
                   {batches.map((batch) => {
@@ -1529,7 +1529,7 @@ function ProgramDetailsContent() {
                           {language === "en" ? "1 Month Pass" : "1 Сарын багц"}
                         </b>
                         <span style={{ fontSize: 11, color: "var(--bd-gray-500)" }}>
-                          {language === "en" ? "30 days unlimited access" : "30 хоног хязгааргүй"}
+                          {language === "en" ? "30 days unlimited access" : "30 хоног хязгааргүй нэвтрэх эрх"}
                         </span>
                       </div>
                       <b style={{ fontSize: 13, color: "var(--acc-bright)" }}>
@@ -1557,7 +1557,7 @@ function ProgramDetailsContent() {
                           {language === "en" ? "3 Month Pass" : "3 Сарын багц"}
                         </b>
                         <span style={{ fontSize: 11, color: "var(--bd-gray-500)" }}>
-                          {language === "en" ? "90 days unlimited access" : "90 хоног хязгааргүй"}
+                          {language === "en" ? "90 days unlimited access" : "90 хоног хязгааргүй нэвтрэх эрх"}
                         </span>
                       </div>
                       <b style={{ fontSize: 13, color: "var(--acc-bright)" }}>
@@ -1720,9 +1720,7 @@ function ProgramDetailsContent() {
                       </button>
                     </span>
 
-                    {(sim.status === "Live" || String(sim.status).toLowerCase() === "live") ? (
-                      <span className="bd-c-promo" style={{ background: "#098D8A" }}>{language === "en" ? "LIVE" : "ШУУД"}</span>
-                    ) : sim.isFeatured ? (
+                    {sim.isFeatured ? (
                       <span className="bd-c-promo">{language === "en" ? "Promoted" : "Онцлох"}</span>
                     ) : null}
 

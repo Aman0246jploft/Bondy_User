@@ -14,7 +14,7 @@ apiClient.interceptors.request.use(
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
-        const lang = typeof window !== "undefined" ? (localStorage.getItem("app_lang") || localStorage.getItem("language") || "en") : "en";
+        const lang = typeof window !== "undefined" ? (localStorage.getItem("app_lang") || localStorage.getItem("language") || "mn") : "mn";
         config.headers["Accept-Language"] = lang;
         config.headers["language"] = lang;
         return config;
@@ -38,13 +38,13 @@ if (backendMessages) {
 
 export const localizeMessage = (message) => {
     if (!message || typeof message !== "string") return message;
-    let lang = "en";
+    let lang = "mn";
     try {
         if (typeof window !== "undefined") {
-            lang = localStorage.getItem("app_lang") || localStorage.getItem("language") || "en";
+            lang = localStorage.getItem("app_lang") || localStorage.getItem("language") || "mn";
         }
     } catch (e) {
-        lang = "en";
+        lang = "mn";
     }
 
     // 1. Direct translation key match in UI translations
@@ -159,6 +159,7 @@ apiClient.interceptors.response.use(
             rawMsg === "This account has been deactivated" ||
             rawMsg === "Your account has been disabled. Please contact support." ||
             rawMsg.includes("идэвхгүй болсон") ||
+            rawMsg.includes("идэвхгүй болгосон") ||
             (response.data?.status === false && (
                 rawMsg.toLowerCase().includes("account has been disabled") ||
                 rawMsg.toLowerCase().includes("account has been deactivated") ||
@@ -226,6 +227,7 @@ apiClient.interceptors.response.use(
             message === "This account has been deactivated" ||
             message === "Your account has been disabled. Please contact support." ||
             message.includes("идэвхгүй болсон") ||
+            message.includes("идэвхгүй болгосон") ||
             message.toLowerCase().includes("account has been disabled") ||
             message.toLowerCase().includes("account has been deactivated") ||
             message.toLowerCase().includes("account is disabled") ||

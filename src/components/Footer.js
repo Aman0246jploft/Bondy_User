@@ -292,7 +292,7 @@ export default function BondyFooter() {
           </div>
           {/* Dynamic Footer Nav Columns */}
           {[
-            { key: "explore", titleEn: "Explore", titleMn: "Судлах", defaultRoute: "/Explore" },
+            { key: "explore", titleEn: "Explore", titleMn: "Хайх", defaultRoute: "/Explore" },
             {
               key: "organizer",
               titleEn: "Organizer",

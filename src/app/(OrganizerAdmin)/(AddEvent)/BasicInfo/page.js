@@ -144,6 +144,7 @@ function formatReviewWhen(value, mn, extraTime) {
 
 const REFUND_POLICY_CANONICAL = {
   "no refund": "No Refund",
+  "төлбөр буцаахгүй": "No Refund",
   "буцаан олголтгүй": "No Refund",
   "буцаалтгүй": "No Refund",
   "буцаалт байхгүй": "No Refund",
@@ -527,7 +528,7 @@ function EventEditorContent() {
         }
       } catch (err) {
         console.error("Failed to load event for edit:", err);
-        flashToast(isMn ? "Эвент олдсонгүй" : "Failed to load event");
+        flashToast(isMn ? "Арга хэмжээг ачаалахад алдаа гарлаа" : "Failed to load event");
       } finally {
         setInitialLoading(false);
       }
@@ -1231,7 +1232,7 @@ function EventEditorContent() {
       }
     } catch (err) {
       console.error("Video upload failed:", err);
-      flashToast(isMn ? "Видео хуулж чадсангүй" : "Failed to upload video");
+      flashToast(isMn ? "Бичлэгийг оруулж чадсангүй." : "Failed to upload video");
     } finally {
       setUploadingVideo(false);
     }
@@ -1245,17 +1246,17 @@ function EventEditorContent() {
         errs.title = isMn ? "Эвентийн нэрээ бичнэ үү." : "Event title is required.";
       } else if (title.trim().length < 3) {
         errs.title = isMn
-          ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой."
+          ? "Дор хаяж 3 тэмдэгт оруулна уу."
           : "The field must contain a minimum of 3 characters.";
       }
       if (!shortDesc.trim() || shortDesc.length < 10) {
         errs.short = isMn ? "Хамгийн багадаа 10 тэмдэгт бичнэ үү." : "At least 10 characters required.";
       }
       if (!longDesc.trim()) {
-        errs.long = isMn ? "Дэлгэрэнгүй тайлбар шаардлагатай" : "Detailed description is required";
+        errs.long = isMn ? "Дэлгэрэнгүй тайлбараа бичнэ үү." : "Detailed description is required";
       } else if (longDesc.trim().length < 40 || longDesc.trim().length > 800) {
         errs.long = isMn
-          ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+          ? "40–800 тэмдэгт оруулна уу."
           : "The field must contain a minimum of 40 characters and a maximum of 800 characters.";
       }
       if (!categoryId) errs.category = isMn ? "Ангиллаа сонгоно уу." : "Category is required.";
@@ -1410,7 +1411,7 @@ function EventEditorContent() {
       ? (Number(freeCap) > 0
         ? [
           {
-            ticketName: isMn ? "Бүртгэл" : "Registrations",
+            ticketName: isMn ? "Бүртгэлүүд" : "Registrations",
             ticketShortDesc: "",
             price: 0,
             qty: Number(freeCap),
@@ -1486,8 +1487,8 @@ function EventEditorContent() {
         ? "Таны оруулсан мэдээллийг ноорог болгон хадгалснаар та хүссэн үедээ үргэлжлүүлэн засах боломжтой болно."
         : "Your entered information will be saved as a draft. You can continue editing at any time.",
       acts: [
-        { key: "save", label: isMn ? "Ноорогт хадгалах" : "Save Draft", cls: "ew-go" },
-        { key: "cancel", label: isMn ? "Болих" : "Cancel", cls: "ew-gh" },
+        { key: "save", label: isMn ? "Ноорог хадгалах" : "Save Draft", cls: "ew-go" },
+        { key: "cancel", label: isMn ? "Цуцлах" : "Cancel", cls: "ew-gh" },
       ],
     });
   };
@@ -1499,23 +1500,23 @@ function EventEditorContent() {
       return;
     }
     if (title.trim().length < 3) {
-      flashToast(isMn ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой." : "The field must contain a minimum of 3 characters.");
+      flashToast(isMn ? "Дор хаяж 3 тэмдэгт оруулна уу." : "The field must contain a minimum of 3 characters.");
       setErrors((prev) => ({
         ...prev,
-        title: isMn ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой." : "The field must contain a minimum of 3 characters.",
+        title: isMn ? "Дор хаяж 3 тэмдэгт оруулна уу." : "The field must contain a minimum of 3 characters.",
       }));
       return;
     }
     if (longDesc.trim().length > 0 && (longDesc.trim().length < 40 || longDesc.trim().length > 800)) {
       flashToast(
         isMn
-          ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+          ? "40–800 тэмдэгт оруулна уу."
           : "The field must contain a minimum of 40 characters and a maximum of 800 characters."
       );
       setErrors((prev) => ({
         ...prev,
         long: isMn
-          ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+          ? "40–800 тэмдэгт оруулна уу."
           : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
       }));
       return;
@@ -1599,8 +1600,8 @@ function EventEditorContent() {
           : "Leaving will discard entered information. You can save as a draft or continue editing.",
         acts: [
           { key: "stay", label: isMn ? "Үргэлжлүүлэх" : "Keep Editing", cls: "ew-go" },
-          { key: "save", label: isMn ? "Ноорогт хадгалах" : "Save Draft", cls: "ew-gh" },
-          { key: "discard", label: isMn ? "Хаях" : "Discard", cls: "ew-gh" },
+          { key: "save", label: isMn ? "Ноорог хадгалах" : "Save Draft", cls: "ew-gh" },
+          { key: "discard", label: isMn ? "Хадгалахгүй орхих" : "Discard", cls: "ew-gh" },
         ],
       });
       return;
@@ -1619,7 +1620,7 @@ function EventEditorContent() {
         : "Removing it clears its price, capacity and sales window.",
       acts: [
         { key: "rmyes", label: isMn ? "Хасах" : "Remove", cls: "ew-go" },
-        { key: "cancel", label: isMn ? "Болих" : "Cancel", cls: "ew-gh" },
+        { key: "cancel", label: isMn ? "Цуцлах" : "Cancel", cls: "ew-gh" },
       ],
     });
   };
@@ -1765,7 +1766,7 @@ function EventEditorContent() {
         body: err.response?.data?.message || (isMn ? "Сервер хүсэлтийг боловсруулж чадсангүй. Дахин оролдоно уу." : "Server could not process the request. Please try again."),
         acts: [
           { key: "retrypub", label: isMn ? "Дахин оролдох" : "Retry", cls: "ew-go" },
-          { key: "savedraft", label: isMn ? "Ноорогт хадгалах" : "Save Draft", cls: "ew-gh" },
+          { key: "savedraft", label: isMn ? "Ноорог хадгалах" : "Save Draft", cls: "ew-gh" },
           { key: "cancel", label: isMn ? "Хаах" : "Close", cls: "ew-gh" },
         ],
       });
@@ -1931,7 +1932,7 @@ function EventEditorContent() {
           </svg>
         </button>
         <span className="ew-mobbarT">
-          <b>{isEditMode ? (isDraftMode ? (isMn ? "Ноорог засах" : "Edit Draft") : (isMn ? "Эвент засах" : "Edit Event")) : (isMn ? "Эвент нэмэх" : "Create Event")}</b>
+          <b>{isEditMode ? (isDraftMode ? (isMn ? "Ноорог засах" : "Edit Draft") : (isMn ? "Эвент засах" : "Edit Event")) : (isMn ? "Арга хэмжээ үүсгэх" : "Create Event")}</b>
         </span>
         <button
           type="button"
@@ -2001,7 +2002,7 @@ function EventEditorContent() {
               {/* Event Title */}
               <label className="ew-f">
                 <span className="ew-lb">
-                  {isMn ? "Эвентийн нэр" : "Event Title"} <i>*</i>
+                  {isMn ? "Арга хэмжээний нэр" : "Event Title"} <i>*</i>
                 </span>
                 <input
                   type="text"
@@ -2014,7 +2015,7 @@ function EventEditorContent() {
                       setErrors((prev) => ({
                         ...prev,
                         title: isMn
-                          ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой."
+                          ? "Дор хаяж 3 тэмдэгт оруулна уу."
                           : "The field must contain a minimum of 3 characters.",
                       }));
                     } else if (errors.title) {
@@ -2031,14 +2032,14 @@ function EventEditorContent() {
                       setErrors((prev) => ({
                         ...prev,
                         title: isMn
-                          ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой."
+                          ? "Дор хаяж 3 тэмдэгт оруулна уу."
                           : "The field must contain a minimum of 3 characters.",
                       }));
                     }
                   }}
                   maxLength={80}
                   aria-invalid={Boolean(errors.title)}
-                  placeholder={isMn ? "Эвентийн нэр оруулна уу" : "Enter event title"}
+                  placeholder={isMn ? "Арга хэмжээний нэрийг оруулна уу." : "Enter event title"}
                 />
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "4px" }}>
                   {errors.title ? <span className="ew-er" style={{ margin: 0, fontSize: "12px", lineHeight: 1.35 }}>{errors.title}</span> : <span />}
@@ -2049,7 +2050,7 @@ function EventEditorContent() {
               {/* Overview */}
               <label className="ew-f">
                 <span className="ew-lb">
-                  {isMn ? "Товч танилцуулга" : "Overview"} <i>*</i>
+                  {isMn ? "Тойм" : "Overview"} <i>*</i>
                 </span>
                 <textarea
                   className="ew-ta"
@@ -2087,7 +2088,7 @@ function EventEditorContent() {
                       setErrors((prev) => ({
                         ...prev,
                         long: isMn
-                          ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+                          ? "40–800 тэмдэгт оруулна уу."
                           : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
                       }));
                     } else if (errors.long) {
@@ -2098,13 +2099,13 @@ function EventEditorContent() {
                     if (!longDesc.trim()) {
                       setErrors((prev) => ({
                         ...prev,
-                        long: isMn ? "Дэлгэрэнгүй тайлбар шаардлагатай" : "Detailed description is required",
+                        long: isMn ? "Дэлгэрэнгүй тайлбараа бичнэ үү." : "Detailed description is required",
                       }));
                     } else if (longDesc.trim().length < 40 || longDesc.trim().length > 800) {
                       setErrors((prev) => ({
                         ...prev,
                         long: isMn
-                          ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+                          ? "40–800 тэмдэгт оруулна уу."
                           : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
                       }));
                     }
@@ -2243,7 +2244,7 @@ function EventEditorContent() {
               {/* Teaser Video */}
               <div className="ew-f">
                 <span className="ew-lb">
-                  {isMn ? "Тизер видео" : "Teaser Video"}{" "}
+                  {isMn ? "Танилцуулга бичлэг" : "Teaser Video"}{" "}
                   <span className="ew-opt-b">({isMn ? "заавал биш" : "optional"})</span>
                 </span>
                 {teaserVideo ? (
@@ -2275,7 +2276,7 @@ function EventEditorContent() {
                           setTeaserName("");
                         }}
                       >
-                        {isMn ? "Устгах" : "Remove"}
+                        {isMn ? "Хасах" : "Remove"}
                       </button>
                     </div>
                   </div>
@@ -2456,7 +2457,7 @@ function EventEditorContent() {
             <section className="ew-cardIn">
               <h2 className="ew-h2">{isMn ? "Байршил" : "Location"}</h2>
               <label className="ew-f">
-                <span className="ew-lb">{isMn ? "Байршлын нэр" : "Venue name"} <i>*</i></span>
+                <span className="ew-lb">{isMn ? "Болох газрын нэр" : "Venue name"} <i>*</i></span>
                 <input
                   type="text"
                   className="ew-in"
@@ -2468,7 +2469,7 @@ function EventEditorContent() {
                     if (errors.venueName) setErrors((prev) => ({ ...prev, venueName: "" }));
                   }}
                   aria-invalid={Boolean(errors.venueName)}
-                  placeholder={isMn ? "Байршлын нэр оруулна уу" : "Enter the venue name"}
+                  placeholder={isMn ? "Болох газрын нэрийг оруулна уу." : "Enter the venue name"}
                 />
                 <span className="ew-count">{venueName.trim().length} / 150</span>
                 {errors.venueName && <span className="ew-er">{errors.venueName}</span>}
@@ -2789,7 +2790,7 @@ function EventEditorContent() {
                         </label>
 
                         <label className="ew-f">
-                          <span className="ew-lb">{isMn ? "Борлуулалт дуусах" : "Sales end"}</span>
+                          <span className="ew-lb">{isMn ? "Борлуулалт дуусна" : "Sales end"}</span>
                           <div className="ew-dt">
                             <input
                               type="date"
@@ -2835,7 +2836,7 @@ function EventEditorContent() {
                 <label className="ew-f">
                   <span className="ew-row1">
                     <span className="ew-lb" style={{ margin: 0 }}>
-                      {isMn ? "Буцаан олголтын нөхцөл" : "Refund policy"} <i>*</i>
+                      {isMn ? "Буцаалтын журам" : "Refund policy"} <i>*</i>
                     </span>
                     <select
                       className="ew-in"
@@ -2973,7 +2974,7 @@ function EventEditorContent() {
                     aria-selected={visibility === "public"}
                     onClick={() => setVisibility("public")}
                   >
-                    {isMn ? "Нийтийн" : "Public"}
+                    {isMn ? "Нээлттэй" : "Public"}
                   </button>
                   <button
                     type="button"
@@ -2981,7 +2982,7 @@ function EventEditorContent() {
                     aria-selected={visibility === "private"}
                     onClick={() => setVisibility("private")}
                   >
-                    {isMn ? "Хувийн" : "Private"}
+                    {isMn ? "Нууцлалтай" : "Private"}
                   </button>
                 </div>
                 <span className="ew-hint">
@@ -2997,7 +2998,7 @@ function EventEditorContent() {
 
               {/* Age Restriction */}
               <div className="ew-f">
-                <span className="ew-lb">{isMn ? "Насны хязгаарлалт" : "Age Restriction"}</span>
+                <span className="ew-lb">{isMn ? "Насны хязгаар" : "Age Restriction"}</span>
                 <div className="ew-pick">
                   <button
                     type="button"
@@ -3005,7 +3006,7 @@ function EventEditorContent() {
                     aria-selected={ageRestriction === "all" || ageRestriction === "ALL"}
                     onClick={() => setAgeRestriction("all")}
                   >
-                    {isMn ? "Бүх насныханд" : "All Ages"}
+                    {isMn ? "Бүх нас" : "All Ages"}
                   </button>
                   <button
                     type="button"
@@ -3066,7 +3067,7 @@ function EventEditorContent() {
 
               {/* Dress Code */}
               <label className="ew-f">
-                <span className="ew-lb">{isMn ? "Хувцаслалтын дүрэм" : "Dress Code"}</span>
+                <span className="ew-lb">{isMn ? "Хувцаслалт" : "Dress Code"}</span>
                 <input
                   type="text"
                   className="ew-in"
@@ -3127,18 +3128,18 @@ function EventEditorContent() {
                         <span>{categoryName || "—"}</span>
                       </span>
                       <span className="ew-kv2 ew-clamp">
-                        <span>{isMn ? "Товч танилцуулга" : "Overview"}</span>
+                        <span>{isMn ? "Тойм" : "Overview"}</span>
                         <span>{shortDesc.trim() ? sentenceCaseText(shortDesc.trim()) : "—"}</span>
                       </span>
                       <span className="ew-kv2 ew-clamp">
-                        <span>{isMn ? "Дэлгэрэнгүй тайлбар" : "Description"}</span>
+                        <span>{isMn ? "Тайлбар" : "Description"}</span>
                         <span>{longDesc.trim() ? sentenceCaseText(longDesc.trim()) : "—"}</span>
                       </span>
                     </div>
                   </div>
 
                   <div className="ew-media">
-                    <b>{isMn ? "Медиа" : "Media"}</b>
+                    <b>{isMn ? "Зураг, видео" : "Media"}</b>
                     <span className="ew-mrow">
                       <span>{isMn ? "Постер" : "Poster"}</span>
                       <b>{poster ? (isMn ? "Оруулсан" : "Added") : "—"}</b>
@@ -3165,7 +3166,7 @@ function EventEditorContent() {
                       </div>
                     )}
                     <span className="ew-mrow">
-                      <span>{isMn ? "Тизер видео" : "Teaser video"}</span>
+                      <span>{isMn ? "Танилцуулга бичлэг" : "Teaser video"}</span>
                       <b>{teaserVideo ? (teaserName || (isMn ? "Оруулсан" : "Added")) : "—"}</b>
                     </span>
                     {teaserVideo && (
@@ -3183,7 +3184,7 @@ function EventEditorContent() {
                 {/* Tickets */}
                 <div className="ew-rcard">
                   <div className="ew-rcH">
-                    <b>{isFree ? (isMn ? "Бүртгэл" : "Registrations") : (isMn ? "Тасалбарууд" : "Tickets")}</b>
+                    <b>{isFree ? (isMn ? "Бүртгэлүүд" : "Registrations") : (isMn ? "Тасалбарууд" : "Tickets")}</b>
                     <button type="button" className="ew-edit" onClick={() => handleGotoStep(3)}>
                       {isMn ? "Засах" : "Edit"}
                     </button>
@@ -3192,7 +3193,7 @@ function EventEditorContent() {
                   {isFree ? (
                     <div className="ew-tkRow">
                       <span className="ew-tkRowT">
-                        <b>{isMn ? "Бүртгэл" : "Registrations"}</b>
+                        <b>{isMn ? "Бүртгэлүүд" : "Registrations"}</b>
                         <small>
                           {`${freeCap || 0} ${isMn ? "орон" : "spots"} · ${freeSs
                             ? formatReviewWhen(freeSs, isMn)
@@ -3211,7 +3212,7 @@ function EventEditorContent() {
                         <span className="ew-tkRowT">
                           <b>{t.name || (isMn ? "Нэргүй тасалбар" : "Untitled ticket")}</b>
                           <small>
-                            {`${t.cap || 0} ${isMn ? "ширхэг" : "tickets"}${t.ss ? ` · ${formatReviewWhen(t.ss, isMn)} – ${t.se ? formatReviewWhen(t.se, isMn) : "—"}` : ""
+                            {`${t.cap || 0} ${isMn ? "тасалбар" : "tickets"}${t.ss ? ` · ${formatReviewWhen(t.ss, isMn)} – ${t.se ? formatReviewWhen(t.se, isMn) : "—"}` : ""
                               }`}
                           </small>
                         </span>
@@ -3226,7 +3227,7 @@ function EventEditorContent() {
 
                   {!isFree && (
                     <span className="ew-kv2" style={{ borderTop: "1px solid var(--bd-border-soft)", marginTop: "6px" }}>
-                      <span>{isMn ? "Буцаан олголтын нөхцөл" : "Refund policy"}</span>
+                      <span>{isMn ? "Буцаалтын журам" : "Refund policy"}</span>
                       <span>{dbPolicies.find((p) => p.value === policy)?.label || policy || "—"}</span>
                     </span>
                   )}
@@ -3254,7 +3255,7 @@ function EventEditorContent() {
                     />
                     <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                       <span className="ew-kv2">
-                        <span>{isMn ? "Байршлын нэр" : "Venue name"}</span>
+                        <span>{isMn ? "Болох газрын нэр" : "Venue name"}</span>
                         <span>{venueName || "—"}</span>
                       </span>
                       <span className="ew-kv2">
@@ -3264,7 +3265,7 @@ function EventEditorContent() {
                     </div>
                   </div>
                   <span className="ew-kv2">
-                    <span>{isMn ? "Эхлэх" : "Starts"}</span>
+                    <span>{isMn ? "Эхэлнэ" : "Starts"}</span>
                     <span>{startDate ? formatReviewWhen(startDate, isMn, startTime) : "—"}</span>
                   </span>
                   <span className="ew-kv2">
@@ -3283,7 +3284,7 @@ function EventEditorContent() {
                   </div>
                   <span className="ew-kv2">
                     <span>{isMn ? "Харагдах байдал" : "Visibility"}</span>
-                    <span>{visibility === "public" ? (isMn ? "Нийтийн" : "Public") : (isMn ? "Хувийн" : "Private")}</span>
+                    <span>{visibility === "public" ? (isMn ? "Нээлттэй" : "Public") : (isMn ? "Нууцлалтай" : "Private")}</span>
                   </span>
                   <span className="ew-kv2">
                     <span>{isMn ? "Насны хязгаарлалт" : "Age restriction"}</span>
@@ -3298,7 +3299,7 @@ function EventEditorContent() {
                     <span>{entryNotes || "—"}</span>
                   </span>
                   <span className="ew-kv2">
-                    <span>{isMn ? "Хувцаслалтын дүрэм" : "Dress code"}</span>
+                    <span>{isMn ? "Хувцаслалт" : "Dress code"}</span>
                     <span>{dressCode || "—"}</span>
                   </span>
                 </div>

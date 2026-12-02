@@ -320,8 +320,8 @@ function FollowListSheet({ show, onClose, userId, initialTab = "followers", orgN
 
   const isFollowers = activeTab === "followers";
   const sheetTitle = isFollowers
-    ? (language === "mn" ? "Дагагч" : "Followers")
-    : (language === "mn" ? "Дагаж байна" : "Following");
+    ? (language === "mn" ? "Дагагчид" : "Followers")
+    : (language === "mn" ? "Дагаж буй" : "Following");
   const sheetSub = isFollowers
     ? `${orgName || ""}${language === "mn" ? "-ыг дагаж байгаа" : " followers"}`
     : `${orgName || ""}${language === "mn" ? " дагаж байгаа" : " following"}`;
@@ -400,7 +400,7 @@ function FollowListSheet({ show, onClose, userId, initialTab = "followers", orgN
               transition: "background 180ms ease, color 180ms ease",
             }}
           >
-            {language === "mn" ? "Дагагч" : "Followers"}
+            {language === "mn" ? "Дагагчид" : "Followers"}
           </button>
           <button
             type="button"
@@ -420,7 +420,7 @@ function FollowListSheet({ show, onClose, userId, initialTab = "followers", orgN
               transition: "background 180ms ease, color 180ms ease",
             }}
           >
-            {language === "mn" ? "Дагаж байна" : "Following"}
+            {language === "mn" ? "Дагаж буй" : "Following"}
           </button>
         </div>
 
@@ -553,7 +553,7 @@ function FollowListSheet({ show, onClose, userId, initialTab = "followers", orgN
                     }
                   >
                     {isPFollowed
-                      ? (language === "mn" ? "Дагаж байна" : "Following")
+                      ? (language === "mn" ? "Дагаж буй" : "Following")
                       : (language === "mn" ? "Дагах" : "Follow")}
                   </button>
                 </div>
@@ -630,9 +630,9 @@ function ProfileContent() {
       } catch { }
 
       if (isFav) {
-        toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites");
+        toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites");
       } else {
-        toast.success(language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites");
+        toast.success(language === "mn" ? "Хадгаллаа" : "Added to Favourites");
       }
 
       try {
@@ -805,7 +805,7 @@ function ProfileContent() {
     const description = reportDescription.trim();
 
     if (!reason) {
-      setReportError(language === "mn" ? "Шалтгаанаа оруулна уу" : "Reason is required");
+      setReportError(language === "mn" ? "Шалтгаанаа оруулна уу." : "Reason is required");
       return;
     }
     setReportError("");
@@ -863,7 +863,7 @@ function ProfileContent() {
   const isVerified = Boolean(
     userProfile.role === "ORGANIZER" && (userProfile.organizerVerificationStatus === "approved" || userProfile.isVerified)
   );
-  const orgCategory = (userProfile.businessCategory && (userProfile.businessCategory.name || userProfile.businessCategory)) || userProfile.category || (userProfile.role === "ORGANIZER" ? (t("eventOrganizer") || "Зохион байгуулагч") : (t("userRole") || "Хэрэглэгч"));
+  const orgCategory = (userProfile.businessCategory && (userProfile.businessCategory.name || userProfile.businessCategory)) || userProfile.category || (userProfile.role === "ORGANIZER" ? (t("eventOrganizer") || "Арга хэмжээ зохион байгуулагч") : (t("userRole") || "Хэрэглэгч"));
   const orgIntro = userProfile.bio || (language === "mn" ? "Танилцуулга оруулаагүй байна." : "No introduction provided yet.");
 
   const upcomingEvents = userProfile?.events?.upcoming_events || [];
@@ -1278,7 +1278,7 @@ function ProfileContent() {
                   <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
                     {(userProfile?.totalFollowers || 0).toLocaleString()}
                   </strong>{" "}
-                  {t("followers") || "Дагагч"}
+                  {t("followers") || "Дагагчид"}
                 </button>
 
                 <span>·</span>
@@ -1308,7 +1308,7 @@ function ProfileContent() {
                   <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
                     {(userProfile?.totalFollowing || 0).toLocaleString()}
                   </strong>{" "}
-                  {t("following") || "Дагаж байна"}
+                  {t("following") || "Дагаж буй"}
                 </button>
 
                 {/* Events Hosted if organizer */}
@@ -1319,7 +1319,7 @@ function ProfileContent() {
                       <strong style={{ color: "var(--bd-white)", fontWeight: 700 }}>
                         {userProfile.totalEventsHosted}
                       </strong>{" "}
-                      {t("eventsHosted") || "эвент"}
+                      {t("eventsHosted") || "Зохион байгуулсан арга хэмжээ"}
                     </span>
                   </>
                 )}
@@ -1499,7 +1499,7 @@ function ProfileContent() {
                         }}
                       >
                         {userProfile?.isBlocked
-                          ? (t("unblock") || "Блок цуцлах")
+                          ? (t("unblock") || "Блокоос гаргах")
                           : (t("block") || "Блоклох")}
                       </button>
                       <button
@@ -1517,7 +1517,7 @@ function ProfileContent() {
                           cursor: "pointer",
                         }}
                       >
-                        {t("report") || "Мэдэгдэх"}
+                        {t("report") || "Мэдээлэх"}
                       </button>
                     </div>
                   )}
@@ -1577,7 +1577,7 @@ function ProfileContent() {
                 color: "var(--bd-white, #FFFFFF)",
               }}
             >
-              {t("aboutMe") || "Танилцуулга"}
+              {t("aboutMe") || "Миний тухай"}
             </h2>
             <p
               className="bd-intro"
@@ -1647,8 +1647,8 @@ function ProfileContent() {
                     }}
                   >
                     {showAllInterests
-                      ? (t("viewLess") || "Хаах")
-                      : (t("viewMore") || "Бүгдийг харах")}
+                      ? (t("viewLess") || "Багасгах")
+                      : (t("viewMore") || "Илүүг харах")}
                   </button>
                 )}
               </div>
@@ -1753,32 +1753,32 @@ function ProfileContent() {
             return (
               <>
                 {renderSection({
-                  title: t("upcomingEvents") || (language === "mn" ? "Удахгүй болох эвентүүд" : "Upcoming Events"),
+                  title: t("upcomingEvents") || (language === "mn" ? "Удахгүй болох арга хэмжээ" : "Upcoming Events"),
                   viewAllHref: "/Explore",
                   items: upcomingEvents,
                   isPast: false,
-                  emptyText: t("noUpcomingEventsScheduled") || (language === "mn" ? "Ойрын үед төлөвлөсөн эвент байхгүй байна." : "No upcoming events scheduled at this moment."),
+                  emptyText: t("noUpcomingEventsScheduled") || (language === "mn" ? "Одоогоор товлосон арга хэмжээ алга." : "No upcoming events scheduled at this moment."),
                 })}
                 {renderSection({
-                  title: t("upcomingCourses") || (language === "mn" ? "Удахгүй болох сургалтууд" : "Upcoming Courses"),
+                  title: t("upcomingCourses") || (language === "mn" ? "Удахгүй эхлэх сургалтууд" : "Upcoming Courses"),
                   viewAllHref: "/Programs-Listing",
                   items: upcomingCourses,
                   isPast: false,
-                  emptyText: t("noUpcomingCoursesScheduled") || (language === "mn" ? "Ойрын үед төлөвлөсөн сургалт байхгүй байна." : "No upcoming courses scheduled at this moment."),
+                  emptyText: t("noUpcomingCoursesScheduled") || (language === "mn" ? "Одоогоор товлосон сургалт алга." : "No upcoming courses scheduled at this moment."),
                 })}
                 {(pastEvents.length > 0 || pastCourses.length === 0) &&
                   renderSection({
-                    title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн эвентүүд" : "Past Events"),
+                    title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн арга хэмжээнүүд" : "Past Events"),
                     items: pastEvents,
                     isPast: true,
-                    emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Өнгөрсөн эвент бүртгэгдээгүй байна." : "No past events recorded yet."),
+                    emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Одоогоор болж өнгөрсөн арга хэмжээ алга." : "No past events recorded yet."),
                   })}
                 {pastCourses.length > 0 &&
                   renderSection({
                     title: t("pastCourses") || (language === "mn" ? "Өнгөрсөн сургалтууд" : "Past Courses"),
                     items: pastCourses,
                     isPast: true,
-                    emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Өнгөрсөн сургалт бүртгэгдээгүй байна." : "No past courses recorded yet."),
+                    emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Одоогоор дууссан сургалт алга." : "No past courses recorded yet."),
                   })}
               </>
             );
@@ -1788,17 +1788,17 @@ function ProfileContent() {
             return (
               <>
                 {renderSection({
-                  title: t("upcomingCourses") || (language === "mn" ? "Удахгүй болох сургалтууд" : "Upcoming Courses"),
+                  title: t("upcomingCourses") || (language === "mn" ? "Удахгүй эхлэх сургалтууд" : "Upcoming Courses"),
                   viewAllHref: "/Programs-Listing",
                   items: upcomingCourses,
                   isPast: false,
-                  emptyText: t("noUpcomingCoursesScheduled") || (language === "mn" ? "Ойрын үед төлөвлөсөн сургалт байхгүй байна." : "No upcoming courses scheduled at this moment."),
+                  emptyText: t("noUpcomingCoursesScheduled") || (language === "mn" ? "Одоогоор товлосон сургалт алга." : "No upcoming courses scheduled at this moment."),
                 })}
                 {renderSection({
                   title: t("pastCourses") || (language === "mn" ? "Өнгөрсөн сургалтууд" : "Past Courses"),
                   items: pastCourses,
                   isPast: true,
-                  emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Өнгөрсөн сургалт бүртгэгдээгүй байна." : "No past courses recorded yet."),
+                  emptyText: t("noPastCoursesRecorded") || (language === "mn" ? "Одоогоор дууссан сургалт алга." : "No past courses recorded yet."),
                 })}
               </>
             );
@@ -1807,17 +1807,17 @@ function ProfileContent() {
           return (
             <>
               {renderSection({
-                title: t("upcomingEvents") || (language === "mn" ? "Удахгүй болох эвентүүд" : "Upcoming Events"),
+                title: t("upcomingEvents") || (language === "mn" ? "Удахгүй болох арга хэмжээ" : "Upcoming Events"),
                 viewAllHref: "/Explore",
                 items: upcomingEvents,
                 isPast: false,
-                emptyText: t("noUpcomingEventsScheduled") || (language === "mn" ? "Ойрын үед төлөвлөсөн эвент байхгүй байна." : "No upcoming events scheduled at this moment."),
+                emptyText: t("noUpcomingEventsScheduled") || (language === "mn" ? "Одоогоор товлосон арга хэмжээ алга." : "No upcoming events scheduled at this moment."),
               })}
               {renderSection({
-                title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн эвентүүд" : "Past Events"),
+                title: t("pastEvents") || (language === "mn" ? "Өнгөрсөн арга хэмжээнүүд" : "Past Events"),
                 items: pastEvents,
                 isPast: true,
-                emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Өнгөрсөн эвент бүртгэгдээгүй байна." : "No past events recorded yet."),
+                emptyText: t("noPastEventsRecorded") || (language === "mn" ? "Одоогоор болж өнгөрсөн арга хэмжээ алга." : "No past events recorded yet."),
               })}
             </>
           );
@@ -1835,8 +1835,8 @@ function ProfileContent() {
           <div className="op-sheet" style={{ maxWidth: 440 }}>
             <h4 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#fff" }}>
               {actionType === "block"
-                ? (t("confirmBlockUser") || "Хэрэглэгчийг блоклох уу?")
-                : (t("confirmUnblockUser") || "Блок цуцлах уу?")}
+                ? (t("confirmBlockUser") || "Энэ хэрэглэгчийг блоклох уу?")
+                : (t("confirmUnblockUser") || "Энэ хэрэглэгчийг блокоос гаргах уу?")}
             </h4>
 
             {actionType === "block" && (
@@ -1861,7 +1861,7 @@ function ProfileContent() {
                   cursor: "pointer",
                 }}
               >
-                {t("cancel") || "Болих"}
+                {t("cancel") || "Цуцлах"}
               </button>
               <button
                 type="button"
@@ -1880,7 +1880,7 @@ function ProfileContent() {
               >
                 {actionType === "block"
                   ? (t("block") || "Блоклох")
-                  : (t("unblock") || "Цуцлах")}
+                  : (t("unblock") || "Блокоос гаргах")}
               </button>
             </div>
           </div>
@@ -1897,12 +1897,12 @@ function ProfileContent() {
         >
           <div className="op-sheet" style={{ maxWidth: 480 }}>
             <h4 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#fff" }}>
-              {t("reportUser") || "Хэрэглэгчийг мэдэгдэх"}
+              {t("reportUser") || "Хэрэглэгчийн талаар мэдэгдэх"}
             </h4>
 
             <input
               type="text"
-              placeholder={t("enterReasonPlaceholder") || "Шалтгаан оруулах…"}
+              placeholder={t("enterReasonPlaceholder") || "Шалтгаан оруулах *"}
               value={reportReason}
               onChange={(e) => {
                 setReportReason(e.target.value);
@@ -1929,7 +1929,7 @@ function ProfileContent() {
             )}
 
             <textarea
-              placeholder={t("descriptionPlaceholder") || "Дэлгэрэнгүй тайлбар…"}
+              placeholder={t("descriptionPlaceholder") || "Тайлбар"}
               value={reportDescription}
               onChange={(e) => setReportDescription(e.target.value)}
               rows={3}
@@ -1964,7 +1964,7 @@ function ProfileContent() {
                   cursor: "pointer",
                 }}
               >
-                {t("cancel") || "Болих"}
+                {t("cancel") || "Цуцлах"}
               </button>
               <button
                 type="button"

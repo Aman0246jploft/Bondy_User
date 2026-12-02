@@ -881,9 +881,9 @@ function ProgramsListingContent() {
         } catch (err) { }
 
         if (isFav) {
-          toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites");
+          toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites");
         } else {
-          toast.success(language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites");
+          toast.success(language === "mn" ? "Хадгаллаа" : "Added to Favourites");
         }
 
         return next;
@@ -1159,7 +1159,7 @@ function ProgramsListingContent() {
                 setSearchQuery(e.target.value);
                 resetPagination();
               }}
-              placeholder={t("learningSearchPlaceholder") || "Хайх..."}
+              placeholder={t("learningSearchPlaceholder") || "Хичээл, сургалт, дадлага..."}
             />
           </label>
           <span className="el-searchbtn">
@@ -1564,7 +1564,7 @@ function ProgramsListingContent() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {t("organizersFeaturedFirst") || (language === "en" ? "Promoted first" : "Онцлох нь эхэлж")}
+                {t("organizersFeaturedFirst") || (language === "en" ? "Promoted first" : "Онцлох зарыг эхэнд харуулах")}
                 <button
                   type="button"
                   onClick={() => setFeaturedOnly(false)}
@@ -1767,12 +1767,8 @@ function ProgramsListingContent() {
                       {/* Image cover with dark gradient */}
                       <CourseCardImage src={crs.image} fallback={DEFAULT_FALLBACK_IMAGE} />
 
-                      {/* Live / Promo badge */}
-                      {(crs.status === "Live" || String(crs.status).toLowerCase() === "live" || crs.raw?.status === "Live") ? (
-                        <span className="el-c-promo" style={{ background: "#098D8A" }}>
-                          {language === "en" ? "LIVE" : "ШУУД"}
-                        </span>
-                      ) : crs.promo ? (
+                      {/* Promo badge */}
+                      {crs.promo ? (
                         <span className="el-c-promo">
                           {language === "en" ? "Promoted" : t("featuredBadge")}
                         </span>
@@ -1887,7 +1883,7 @@ function ProgramsListingContent() {
                   {isLoadingMore ? (
                     <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                       <span className="op-spin" style={{ width: 16, height: 16, borderWidth: 2 }} />
-                      <span>{language === "mn" ? "Уншиж байна…" : "Loading…"}</span>
+                      <span>{language === "mn" ? "Ачаалж байна…" : "Loading…"}</span>
                     </span>
                   ) : (
                     t("showMore")
@@ -1939,9 +1935,7 @@ function ProgramsListingContent() {
                       <span>{item.venue}</span>
                       <span className="bd-mr-f">
                         <i>{item.priceText}</i>
-                        {(item.status === "Live" || String(item.status).toLowerCase() === "live" || item.raw?.status === "Live") ? (
-                          <em style={{ background: "#098D8A", color: "#fff" }}>{language === "en" ? "LIVE" : "ШУУД"}</em>
-                        ) : item.promo ? (
+                        {item.promo ? (
                           <em>{language === "en" ? "Promoted" : t("featuredBadge")}</em>
                         ) : null}
                       </span>
@@ -1983,7 +1977,7 @@ function ProgramsListingContent() {
                     {isLoadingMore ? (
                       <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                         <span className="op-spin" style={{ width: 14, height: 14, borderWidth: 2 }} />
-                        <span>{language === "mn" ? "Уншиж байна…" : "Loading…"}</span>
+                        <span>{language === "mn" ? "Ачаалж байна…" : "Loading…"}</span>
                       </span>
                     ) : (
                       t("showMore")

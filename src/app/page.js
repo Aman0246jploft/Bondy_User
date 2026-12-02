@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -13,11 +14,11 @@ import contactApi from "@/api/contactApi";
 import wishlistApi from "@/api/wishlistApi";
 import organizerApi from "@/api/organizerApi";
 import toast from "react-hot-toast";
-import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { useAuthGuard } from "@/context/AuthGuardContext";
-import GlobalLoader from "@/components/GlobalLoader";
 import CharCounter from "@/components/CharCounter";
+
+const PhoneInput = dynamic(() => import("react-phone-input-2"), { ssr: false });
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -137,7 +138,7 @@ function HeroSkeleton() {
 
 // ─── Safe background image span with onError fallback ─────────────────────────
 
-function SafeBg({ src, className, style, children }) {
+function SafeBg({ src, alt = "", className, style, children }) {
   const [bg, setBg] = useState(src || FALLBACK_IMG);
   const isLogo = !bg || bg.includes("sidebar-logo.svg");
 
@@ -149,18 +150,25 @@ function SafeBg({ src, className, style, children }) {
     <span
       className={className}
       style={{
-        ...style,
-        backgroundImage: `url(${bg})`,
-        backgroundSize: isLogo ? "44% auto" : "cover",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
+        overflow: "hidden",
         backgroundColor: "var(--bd-ink-800, #16181f)",
+        ...style,
       }}
     >
       <img
         src={bg}
-        alt=""
-        style={{ display: "none" }}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: isLogo ? "contain" : "cover",
+          padding: isLogo ? "22%" : 0,
+          pointerEvents: "none",
+        }}
         onError={() => {
           if (bg !== FALLBACK_IMG) {
             setBg(FALLBACK_IMG);
@@ -172,7 +180,7 @@ function SafeBg({ src, className, style, children }) {
   );
 }
 
-function HeroSlideBg({ src }) {
+function HeroSlideBg({ src, alt = "", priority = false }) {
   const [imgSrc, setImgSrc] = useState(src || FALLBACK_IMG);
   const isLogo = !imgSrc || imgSrc.includes("sidebar-logo.svg");
 
@@ -184,17 +192,25 @@ function HeroSlideBg({ src }) {
     <div
       className="bd-hero-img"
       style={{
-        backgroundImage: `url(${imgSrc})`,
-        backgroundSize: isLogo ? "240px auto" : "cover",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
+        overflow: "hidden",
         backgroundColor: "var(--bd-ink-800, #16181f)",
       }}
     >
       <img
         src={imgSrc}
-        alt=""
-        style={{ display: "none" }}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: isLogo ? "contain" : "cover",
+          padding: isLogo ? "24px" : 0,
+          pointerEvents: "none",
+        }}
         onError={() => {
           if (imgSrc !== FALLBACK_IMG) {
             setImgSrc(FALLBACK_IMG);
@@ -570,7 +586,7 @@ function HeroCarousel({ slides, loading, language, t }) {
               className={`bd-hero-slide ${isActive ? "active" : ""}`}
             >
               <div className="bd-hero-card">
-                <HeroSlideBg src={slide.image} />
+                <HeroSlideBg src={slide.image} alt={title} priority={idx === 0} />
                 <div className="bd-hero-grad-x" />
                 <div className="bd-hero-grad-y" />
                 <div className="bd-hero-pad">
@@ -660,11 +676,10 @@ export default function HomePage() {
   const [heroLoading, setHeroLoading] = useState(true);
 
   // Section data
-  const [recommendedEvents, setRecommendedEvents] = useState([]);
+  const [eventsStartingSoon, setEventsStartingSoon] = useState([]);
+  const [coursesStartingSoon, setCoursesStartingSoon] = useState([]);
   const [weekendEvents, setWeekendEvents] = useState([]);
-  const [featuredCourses, setFeaturedCourses] = useState([]);
-  const [happeningSoon, setHappeningSoon] = useState([]);
-  const [promotedOrganizers, setPromotedOrganizers] = useState([]);
+  const [organizers, setOrganizers] = useState([]);
   const [sectionLoading, setSectionLoading] = useState(true);
 
   // Search
@@ -715,72 +730,66 @@ export default function HomePage() {
     } catch (_) { }
   }, []);
 
-  // ── Fetch all data ────────────────────────────────────────────────────────
+  // ── Fetch all data (progressive so hero paints immediately without waiting for lower rails)
   useEffect(() => {
     let cancelled = false;
 
+    const heroP = eventApi.getEvents({ addToSlider: true, status: "Live,Upcoming", limit: 10 });
+    const soonP = eventApi.getEvents({ status: "Live,Upcoming", limit: 10 });
+    const crsP = courseApi.getCourses({ status: "Live,Upcoming", limit: 10 });
+    const wkP = eventApi.getEvents({ filter: "thisweekend", status: "Live,Upcoming", limit: 8 });
+    const orgP = organizerApi.getPublicOrganizers({ limit: 8 });
+
     const load = async () => {
       try {
-        // Fetch hero (slider), recommended, weekend, courses, happening-soon, organizers in parallel
-        const [heroRes, recRes, weekendRes, courseRes, soonRes, orgRes] = await Promise.allSettled([
-          eventApi.getEvents({ addToSlider: true, status: "Live,Upcoming", limit: 10 }),
-          eventApi.getEvents({ isFeatured: true, status: "Live,Upcoming", limit: 10 }),
-          eventApi.getEvents({ filter: "thisweekend", status: "Live,Upcoming", limit: 8 }),
-          courseApi.getCourses({ isFeatured: true, limit: 10 }),
-          eventApi.getEvents({ status: "Live,Upcoming", limit: 8 }),
-          organizerApi.getPublicOrganizers({ featured: 1 }),
+        const heroVal = await heroP.catch(() => null);
+        if (cancelled) return;
+
+        const heroRaw = (heroVal?.data?.data || heroVal?.data)?.events || [];
+        const sliderEvts = heroRaw.filter((e) => e.addToSlider).map(mapEvent);
+
+        if (sliderEvts.length > 0) {
+          setHeroSlides(sliderEvts);
+          setHeroLoading(false);
+        }
+
+        const [soonRes, courseRes, weekendRes, orgRes] = await Promise.allSettled([
+          soonP,
+          crsP,
+          wkP,
+          orgP,
         ]);
 
         if (cancelled) return;
 
-        // Hero slides — admin marks addToSlider in dashboard
-        const heroRaw = heroRes.status === "fulfilled"
-          ? (heroRes.value?.data?.data || heroRes.value?.data)?.events || []
-          : [];
-        // Also include isFeatured events if not enough slider events
-        const sliderEvts = heroRaw.filter(e => e.addToSlider).map(mapEvent);
-
-        // If admin hasn't marked any events for slider, fallback to featured events
-        const recRaw = recRes.status === "fulfilled"
-          ? (recRes.value?.data?.data || recRes.value?.data)?.events || []
-          : [];
-        const recEvts = recRaw.map(mapEvent);
-
-        setHeroSlides(sliderEvts.length > 0 ? sliderEvts : recEvts.slice(0, 5));
-        setHeroLoading(false);
-        setRecommendedEvents(recEvts);
-
-        // Weekend events
-        const wkRaw = weekendRes.status === "fulfilled"
-          ? (weekendRes.value?.data?.data || weekendRes.value?.data)?.events || []
-          : [];
-        const wkEvts = wkRaw.map(mapEvent);
-        setWeekendEvents(wkEvts.length > 0 ? wkEvts : recEvts.slice(0, 6));
-
-        // Courses
-        const crsRaw = courseRes.status === "fulfilled"
-          ? (courseRes.value?.data?.data || courseRes.value?.data)?.courses || []
-          : [];
-        setFeaturedCourses(crsRaw.map(mapCourse));
-
-        // Happening soon
         const soonRaw = soonRes.status === "fulfilled"
           ? (soonRes.value?.data?.data || soonRes.value?.data)?.events || []
           : [];
         const soonEvts = soonRaw.map(mapEvent);
-        setHappeningSoon(soonEvts.length > 0 ? soonEvts : recEvts.slice(0, 5));
 
-        // Promoted Organizers (100% dynamic from DB)
+        if (sliderEvts.length === 0) {
+          setHeroSlides(soonEvts.slice(0, 5));
+          setHeroLoading(false);
+        }
+        setEventsStartingSoon(soonEvts);
+
+        const crsRaw = courseRes.status === "fulfilled"
+          ? (courseRes.value?.data?.data || courseRes.value?.data)?.courses || []
+          : [];
+        setCoursesStartingSoon(crsRaw.map(mapCourse));
+
+        const wkRaw = weekendRes.status === "fulfilled"
+          ? (weekendRes.value?.data?.data || weekendRes.value?.data)?.events || []
+          : [];
+        const wkEvts = wkRaw.map(mapEvent);
+        setWeekendEvents(wkEvts.length > 0 ? wkEvts : soonEvts.slice(0, 6));
+
         const orgRaw = orgRes.status === "fulfilled"
           ? (orgRes.value?.data?.data?.organizers || orgRes.value?.data?.organizers || [])
           : [];
-        const dbPromoted = orgRaw.filter((o) => o.isPromoted);
-        const dynamicList = dbPromoted.length > 0
-          ? dbPromoted
-          : orgRaw.filter((o) => o.verified || o.isApproved);
 
-        setPromotedOrganizers(
-          dynamicList.slice(0, 8).map((o) => ({
+        setOrganizers(
+          orgRaw.slice(0, 8).map((o) => ({
             id: o._id,
             name: o.name,
             avatar: o.avatar || FALLBACK_IMG,
@@ -827,8 +836,8 @@ export default function HomePage() {
         const next = { ...prev, [id]: !prev[id] };
         localStorage.setItem("bondy_favorites", JSON.stringify(next));
         toast.success(next[id]
-          ? (language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites")
-          : (language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites"));
+          ? (language === "mn" ? "Хадгаллаа" : "Added to Favourites")
+          : (language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites"));
         return next;
       });
       try {
@@ -872,7 +881,7 @@ export default function HomePage() {
       return;
     }
     if (nameVal.length < 3 || nameVal.length > 30) {
-      toast.error(language === "en" ? "Name must be 3–30 characters" : "Нэр 3–30 тэмдэгттэй байх ёстой");
+      toast.error(language === "en" ? "Name must be 3–30 characters" : "Нэр 3–30 тэмдэгт байна");
       return;
     }
     const emailVal = partnerEmail.trim();
@@ -891,7 +900,7 @@ export default function HomePage() {
       return;
     }
     if (introVal.length < 10 || introVal.length > 250) {
-      toast.error(language === "en" ? "Description must be 10–250 characters" : "Тайлбар 10–250 тэмдэгттэй байх ёстой");
+      toast.error(language === "en" ? "Description must be 10–250 characters" : "Тайлбар 10–250 тэмдэгт байна");
       return;
     }
     setPartnerLoading(true);
@@ -943,9 +952,7 @@ export default function HomePage() {
             </svg>
           </button>
         </SafeBg>
-        {(item.status === "Live" || String(item.status).toLowerCase() === "live") ? (
-          <span className="bd-c-promo" style={{ background: "#098D8A" }}>{language === "en" ? "LIVE" : "ШУУД"}</span>
-        ) : item.isFeatured ? (
+        {item.isFeatured ? (
           <span className="bd-c-promo">{language === "en" ? "Promoted" : "Онцлох"}</span>
         ) : null}
         <span className="bd-c-b">
@@ -959,10 +966,6 @@ export default function HomePage() {
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
-  if (heroLoading || sectionLoading) {
-    return <GlobalLoader fullScreen />;
-  }
-
   return (
     <div style={{ width: "100%", background: "var(--bd-ink-900)", minHeight: "100vh", overflowX: "hidden" }}>
       <Header />
@@ -987,7 +990,6 @@ export default function HomePage() {
                   <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
                 <span className="bd-sform-col">
-                  <b>{language === "en" ? "What" : "Юу"}</b>
                   <input
                     type="text"
                     value={searchWhat}
@@ -1010,7 +1012,6 @@ export default function HomePage() {
                   <line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
                 <span className="bd-sform-col">
-                  <b>{language === "en" ? "When" : "Хэзээ"}</b>
                   <span style={{ fontSize: 15, color: "var(--bd-white)", whiteSpace: "nowrap" }}>{selectedDateLabel}</span>
                 </span>
 
@@ -1059,22 +1060,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ════ SECTION 1: RECOMMENDED (featured) EVENTS ══════════════════════ */}
-      <section id="upcoming" data-screen-label="Recommended events" style={{ padding: "clamp(28px,2.8vw,40px) 0 clamp(16px,1.6vw,24px)" }}>
+      {/* ════ SECTION 2: EVENTS STARTING SOON ════════════════════════════════ */}
+      <section id="upcoming" data-screen-label="Events starting soon" style={{ padding: "clamp(28px,2.8vw,40px) 0 clamp(16px,1.6vw,24px)" }}>
         <div className="bd-container">
-          <SectionHeader mn="Танд санал болгох" en="Recommended for you" viewAllHref="/Explore?sort=recommended" language={language} />
+          <SectionHeader mn="Удахгүй болох эвентүүд" en="Events starting soon" viewAllHref="/Explore?sort=soonest" language={language} />
           <RailCarousel
-            items={recommendedEvents}
+            items={eventsStartingSoon}
             loading={sectionLoading}
             renderItem={renderCard}
-            emptyText={language === "en" ? "No events found." : "Эвент олдсонгүй."}
+            emptyText={language === "en" ? "No upcoming events found." : "Удахгүй болох эвент олдсонгүй."}
             language={language}
           />
         </div>
       </section>
 
-      {/* ════ SECTION 2: THIS WEEKEND ════════════════════════════════════════ */}
-      <section id="thisweekend" data-screen-label="This weekend" style={{ padding: "clamp(16px,1.6vw,24px) 0 clamp(16px,1.6vw,24px)" }}>
+      {/* ════ SECTION 3: COURSES STARTING SOON ═══════════════════════════════ */}
+      <section id="courses" data-screen-label="Courses starting soon" style={{ padding: "clamp(16px,1.6vw,24px) 0 clamp(16px,1.6vw,24px)" }}>
+        <div className="bd-container">
+          <SectionHeader mn="Удахгүй эхлэх сургалтууд" en="Courses starting soon" viewAllHref="/Programs-Listing" language={language} />
+          <RailCarousel
+            items={coursesStartingSoon}
+            loading={sectionLoading}
+            renderItem={renderCard}
+            emptyText={language === "en" ? "No courses found." : "Сургалт олдсонгүй."}
+            language={language}
+          />
+        </div>
+      </section>
+
+      {/* ════ SECTION 4: THIS WEEKEND ════════════════════════════════════════ */}
+      <section id="thisweekend" data-screen-label="This weekend" style={{ padding: "clamp(16px,1.6vw,24px) 0 clamp(8px,1vw,14px)" }}>
         <div className="bd-container">
           <SectionHeader mn="Энэ амралтын өдрүүдэд" en="This weekend" viewAllHref="/Explore?date=weekend&sort=soonest" language={language} />
           <RailCarousel
@@ -1087,92 +1102,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ════ SECTION 3: PROMOTED COURSES ════════════════════════════════════ */}
-      <section id="courses" data-screen-label="Promoted courses" style={{ padding: "clamp(16px,1.6vw,24px) 0 clamp(8px,1vw,14px)" }}>
-        <div className="bd-container">
-          <SectionHeader mn="Онцлох сургалтууд" en="Promoted courses" viewAllHref="/Programs-Listing?featured=1" language={language} />
-          <RailCarousel
-            items={featuredCourses}
-            loading={sectionLoading}
-            renderItem={renderCard}
-            emptyText={language === "en" ? "No courses found." : "Сургалт олдсонгүй."}
-            language={language}
-          />
-        </div>
-      </section>
-
-      {/* ════ SECTION 4: UPCOMING / LIVE — compact row list ═════════════════ */}
-      <section id="weekend" data-screen-label="Upcoming / Live" style={{ padding: "clamp(8px,1vw,14px) 0 clamp(20px,2vw,28px)" }}>
-        <div className="bd-container">
-          <SectionHeader mn="Удахгүй болох / Шууд" en="Upcoming / Live" viewAllHref="/Explore?sort=soonest" language={language} />
-          <div className="hp-up">
-            {sectionLoading
-              ? Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="hp-up-row" style={{ pointerEvents: "none" }}>
-                  <span className="hp-up-th" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
-                  {[70, 50, 40].map((w, j) => (
-                    <span key={j} style={{ display: "block", height: 13, width: `${w}%`, background: "rgba(255,255,255,0.08)", borderRadius: 4 }} />
-                  ))}
-                </div>
-              ))
-              : happeningSoon.length > 0
-                ? happeningSoon.map((row) => {
-                  const isFav = !!favorites[row.id];
-                  const title = language === "mn" ? (row.titleMn || row.title) : row.title;
-                  const date = language === "mn" ? (row.dateMn || row.date) : row.date;
-                  const price = language === "mn" ? row.price : (row.priceEn || row.price);
-                  return (
-                    <Link key={row.id} href={row.href} className="hp-up-row">
-                      <SafeBg src={row.image} className="hp-up-th">
-                        {(row.status === "Live" || String(row.status).toLowerCase() === "live") ? (
-                          <span className="hp-up-promo" style={{ background: "#098D8A" }}>{language === "en" ? "LIVE" : "ШУУД"}</span>
-                        ) : row.isFeatured ? (
-                          <span className="hp-up-promo">{language === "en" ? "Promoted" : "Онцлох"}</span>
-                        ) : null}
-                      </SafeBg>
-                      <b className="hp-up-t">{title}</b>
-                      <span className="hp-up-v"><span className="hp-up-vt">{row.venue}</span></span>
-                      <span className="hp-up-d">{date}</span>
-                      <b className="hp-up-p">{price}</b>
-                      <button type="button" className={`hp-up-bm ${isFav ? "active" : ""}`} onClick={(e) => toggleFavorite(row.id, e)} aria-label="Хадгалах">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                          <path d="M12 20.9C12 20.9 2.7 15.4 2.7 9.4C2.7 6.4 5 4.1 7.9 4.1C9.8 4.1 11.3 5.2 12 6.7C12.7 5.2 14.2 4.1 16.1 4.1C19 4.1 21.3 6.4 21.3 9.4C21.3 15.4 12 20.9 12 20.9Z" />
-                        </svg>
-                      </button>
-                    </Link>
-                  );
-                })
-                : (
-                  <div
-                    style={{
-                      width: "100%",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      textAlign: "center",
-                      padding: "44px 20px",
-                      color: "var(--bd-gray-500)",
-                      fontSize: "15px",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {language === "en" ? "No upcoming or live events found." : "Удахгүй болох болон шууд эвент олдсонгүй."}
-                  </div>
-                )}
-          </div>
-        </div>
-      </section>
-
-      {/* ════ SECTION 5: PROMOTED ORGANIZERS ════════════════════════════════ */}
-      {(sectionLoading || promotedOrganizers.length > 0) && (
-        <section id="organizers" data-screen-label="Promoted organizers" style={{ padding: "clamp(20px,2vw,28px) 0 clamp(32px,3.2vw,48px)" }}>
+      {/* ════ SECTION 5: ORGANIZERS ══════════════════════════════════════════ */}
+      {(sectionLoading || organizers.length > 0) && (
+        <section id="organizers" data-screen-label="Organizers" style={{ padding: "clamp(20px,2vw,28px) 0 clamp(32px,3.2vw,48px)" }}>
           <div className="bd-container">
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, flexWrap: "wrap", marginBottom: 20 }}>
               <h2 className="bd-h2" style={{ margin: 0, fontSize: 28, fontWeight: 700, color: "var(--bd-white)" }}>
-                {language === "en" ? "Promoted organizers" : "Онцлох зохион байгуулагчид"}
+                {language === "en" ? "Organizers" : "Зохион байгуулагчид"}
               </h2>
               <Link
-                href="/Organizers?featured=1"
+                href="/Organizers"
                 className="bd-btn-outline"
                 style={{
                   display: "inline-flex",
@@ -1219,7 +1158,7 @@ export default function HomePage() {
                   </div>
                 ))
               ) : (
-                promotedOrganizers.map((org) => (
+                organizers.map((org) => (
                   <Link
                     key={org.id || org._id}
                     href={org.href || `/profile?id=${org._id || org.id}`}
@@ -1250,6 +1189,10 @@ export default function HomePage() {
                       <img
                         src={org.avatar || FALLBACK_IMG}
                         alt={org.name}
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         onError={(e) => {
                           e.currentTarget.onerror = null;
@@ -1335,6 +1278,10 @@ export default function HomePage() {
                 className="cta-phone-render"
                 src="/assets/img/organizer-phone-device.png"
                 alt="Bondy organizer dashboard on phone"
+                width={467}
+                height={839}
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = FALLBACK_IMG;
@@ -1352,7 +1299,7 @@ export default function HomePage() {
 
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <span style={{ fontSize: 14, fontWeight: 500, color: "var(--bd-gray-300)" }}>
-                  {language === "en" ? "Full name" : "Бүтэн нэр"}
+                  {language === "en" ? "Full name" : "Овог, нэр"}
                 </span>
                 <input
                   type="text"

@@ -92,7 +92,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
   // --- Phone OTP ---
   const handleSendPhoneOtp = async () => {
     if (!phoneVal) {
-      toast.error(t("enterPhoneNumber") || (language === "mn" ? "Утасны дугаараа оруулна уу" : "Please enter a valid phone number"));
+      toast.error(t("enterPhoneNumber") || (language === "mn" ? "Утасны дугаараа зөв оруулна уу." : "Please enter a valid phone number"));
       return;
     }
     let finalCountryCode = "+976";
@@ -120,7 +120,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       }
       return false;
     } catch (err) {
-      toast.error(err.response?.data?.message || (language === "mn" ? "Код илгээхэд алдаа гарлаа" : "Failed to send phone OTP"));
+      toast.error(err.response?.data?.message || (language === "mn" ? "Нэг удаагийн кодыг утсаар илгээж чадсангүй." : "Failed to send phone OTP"));
       return false;
     } finally {
       setPhoneBusy(false);
@@ -130,14 +130,14 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
   const handleVerifyPhoneOtp = async (code) => {
     const otp = typeof code === "string" ? code : phoneOtp;
     if (!otp) {
-      toast.error(language === "mn" ? "Баталгаажуулах кодоо оруулна уу" : "Please enter the OTP received");
+      toast.error(language === "mn" ? "Ирсэн кодоо оруулна уу." : "Please enter the OTP received");
       return false;
     }
     try {
       setPhoneBusy(true);
       const res = await apiClient.post("/verification/phone/verify-otp", { otp });
       if (res?.status) {
-        toast.success(language === "mn" ? "Утасны дугаар амжилттай баталгаажлаа!" : "Phone number verified successfully!");
+        toast.success(language === "mn" ? "Утасны дугаар баталгаажлаа!" : "Phone number verified successfully!");
         setPhoneOtpSent(false);
         setPhoneOtp("");
         setActiveSection(null);
@@ -147,7 +147,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       }
       return false;
     } catch (err) {
-      toast.error(err.response?.data?.message || (language === "mn" ? "Буруу код байна" : "Invalid OTP"));
+      toast.error(err.response?.data?.message || (language === "mn" ? "Нэг удаагийн код буруу байна." : "Invalid OTP"));
       return false;
     } finally {
       setPhoneBusy(false);
@@ -170,7 +170,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       }
       return false;
     } catch (err) {
-      toast.error(err.response?.data?.message || (language === "mn" ? "Код илгээхэд алдаа гарлаа" : "Failed to send email OTP"));
+      toast.error(err.response?.data?.message || (language === "mn" ? "Нэг удаагийн кодыг имэйлээр илгээж чадсангүй." : "Failed to send email OTP"));
       return false;
     } finally {
       setEmailBusy(false);
@@ -180,14 +180,14 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
   const handleVerifyEmailOtp = async (code) => {
     const otp = typeof code === "string" ? code : emailOtp;
     if (!otp) {
-      toast.error(language === "mn" ? "Баталгаажуулах кодоо оруулна уу" : "Please enter the OTP received");
+      toast.error(language === "mn" ? "Ирсэн кодоо оруулна уу." : "Please enter the OTP received");
       return false;
     }
     try {
       setEmailBusy(true);
       const res = await apiClient.post("/verification/email/verify-otp", { otp });
       if (res?.status) {
-        toast.success(language === "mn" ? "Имэйл амжилттай баталгаажлаа!" : "Email verified successfully!");
+        toast.success(language === "mn" ? "Имэйл хаяг баталгаажлаа!" : "Email verified successfully!");
         setEmailOtpSent(false);
         setEmailOtp("");
         setActiveSection(null);
@@ -197,7 +197,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       }
       return false;
     } catch (err) {
-      toast.error(err.response?.data?.message || (language === "mn" ? "Буруу код байна" : "Invalid OTP"));
+      toast.error(err.response?.data?.message || (language === "mn" ? "Нэг удаагийн код буруу байна." : "Invalid OTP"));
       return false;
     } finally {
       setEmailBusy(false);
@@ -231,7 +231,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast.error(language === "mn" ? "Шинэ нууц үг хоорондоо таарахгүй байна" : "Passwords do not match");
+      toast.error(language === "mn" ? "Оруулсан нууц үгс таарахгүй байна." : "Passwords do not match");
       return;
     }
     const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$&*~%^()_+=\[\]{};:<>|./?,-]).{8,}$/;
@@ -244,7 +244,7 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       return;
     }
     if (oldPassword === newPassword) {
-      toast.error(language === "mn" ? "Шинэ нууц үг одоогийнхоос өөр байх ёстой" : "New password must be different from current password");
+      toast.error(language === "mn" ? "Одоогийнхоос өөр нууц үг сонгоно уу." : "New password must be different from current password");
       return;
     }
 
@@ -252,16 +252,16 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
       setPwBusy(true);
       const res = await authApi.changePassword({ oldPassword, newPassword, confirmPassword });
       if (res?.status) {
-        toast.success(res?.message || (language === "mn" ? "Нууц үг амжилттай шинэчлэгдлээ" : "Password changed successfully"));
+        toast.success(res?.message || (language === "mn" ? "Нууц үг солигдлоо" : "Password changed successfully"));
         setOldPassword("");
         setNewPassword("");
         setConfirmPassword("");
         setActiveSection(null);
       } else {
-        toast.error(res?.message || (language === "mn" ? "Нууц үг солиход алдаа гарлаа" : "Failed to change password"));
+        toast.error(res?.message || (language === "mn" ? "Нууц үгээ сольж чадсангүй." : "Failed to change password"));
       }
     } catch (err) {
-      toast.error(err?.response?.data?.message || err?.message || (language === "mn" ? "Нууц үг солиход алдаа гарлаа" : "Failed to change password"));
+      toast.error(err?.response?.data?.message || err?.message || (language === "mn" ? "Нууц үгээ сольж чадсангүй." : "Failed to change password"));
     } finally {
       setPwBusy(false);
     }
@@ -408,14 +408,14 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
                     {phoneBusy && <span className="bd-spin" />}
                     {phoneOtpSent
                       ? (language === "mn" ? "Код дахин илгээх" : "Resend OTP")
-                      : (language === "mn" ? "Код илгээх" : "Send OTP")}
+                      : (language === "mn" ? "Нэг удаагийн код илгээх" : "Send OTP")}
                   </button>
                 </div>
               </div>
 
               {phoneOtpSent && (
                 <div className="bd-form-field" style={{ marginTop: "6px" }}>
-                  <label className="bd-form-label">{language === "mn" ? "Баталгаажуулах 5 оронтой код" : "Enter Verification Code"}</label>
+                  <label className="bd-form-label">{language === "mn" ? "Баталгаажуулах кодыг оруулна уу" : "Enter Verification Code"}</label>
                   <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                     <input
                       type="text"
@@ -524,14 +524,14 @@ export default function UnifiedSecurity({ role = "customer", defaultOpenPassword
                     {emailBusy && <span className="bd-spin" />}
                     {emailOtpSent
                       ? (language === "mn" ? "Код дахин илгээх" : "Resend OTP")
-                      : (language === "mn" ? "Код илгээх" : "Send OTP")}
+                      : (language === "mn" ? "Нэг удаагийн код илгээх" : "Send OTP")}
                   </button>
                 </div>
               </div>
 
               {emailOtpSent && (
                 <div className="bd-form-field" style={{ marginTop: "6px" }}>
-                  <label className="bd-form-label">{language === "mn" ? "Имэйлээр ирсэн код" : "Enter Verification Code"}</label>
+                  <label className="bd-form-label">{language === "mn" ? "Баталгаажуулах кодыг оруулна уу" : "Enter Verification Code"}</label>
                   <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                     <input
                       type="text"

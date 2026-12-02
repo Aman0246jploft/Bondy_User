@@ -552,7 +552,7 @@ function CompleteProfileContent() {
                   </div>
 
                   <h1 className="lg-h1">
-                    {isMn ? "Профайлаа дүүргэх" : "Complete your profile"}
+                    {isMn ? "Профайлаа бүрэн бөглөх" : "Complete your profile"}
                   </h1>
                   <p className="lg-sub">
                     {isMn
@@ -717,16 +717,16 @@ function CompleteProfileContent() {
                     </div>
                     <div>
                       <dt>{isMn ? "Хүсэлт" : "Application"}</dt>
-                      <dd>{isMn ? "Хянагдаж байна" : "Under review"}</dd>
+                      <dd>{isMn ? "Хянаж байна" : "Under review"}</dd>
                     </div>
                     <div>
-                      <dt>{isMn ? "Хугацаа" : "Timing"}</dt>
-                      <dd>{isMn ? "1–2 ажлын өдөр" : "1–2 business days"}</dd>
+                      <dt>{isMn ? "Цагийн хуваарь" : "Timing"}</dt>
+                      <dd>{isMn ? "Ажлын 1–2 өдөр" : "1–2 business days"}</dd>
                     </div>
                   </div>
 
                   <Link href="/" className="lg-submit" style={{ textDecoration: "none" }}>
-                    {isMn ? "Нүүр хуудас руу" : "Back to home"}
+                    {isMn ? "Нүүр рүү буцах" : "Back to home"}
                   </Link>
 
                   <button
@@ -807,7 +807,7 @@ function CompleteProfileContent() {
                     <div>
                       <dt>{isMn ? "Төлөв" : "Status"}</dt>
                       <dd style={{ color: "var(--acc-bright)" }}>
-                        {isMn ? "Батлагдсан" : "Approved"}
+                        {isMn ? "Баталгаажсан" : "Approved"}
                       </dd>
                     </div>
                   </div>
@@ -954,7 +954,7 @@ function CompleteProfileContent() {
 
               {/* Title & Subtitle */}
               <h1 className="lg-h1">
-                {isMn ? "Профайлаа дүүргэх" : "Complete your profile"}
+                {isMn ? "Профайлаа бүрэн бөглөх" : "Complete your profile"}
               </h1>
               <p className="lg-sub" style={{ marginBottom: 20 }}>
                 {isMn
@@ -1123,7 +1123,7 @@ function CompleteProfileContent() {
                   style={{ marginTop: 24 }}
                 >
                   {loading && <span className="lg-spin" />}
-                  {loading ? (isMn ? "Шинэчилж байна…" : "Updating...") : (isMn ? "Үргэлжлүүлэх" : "Continue")}
+                  {loading ? (isMn ? "Шинэчилж байна..." : "Updating...") : (isMn ? "Үргэлжлүүлэх" : "Continue")}
                 </button>
               </form>
             </>

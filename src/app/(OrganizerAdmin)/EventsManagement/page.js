@@ -38,9 +38,9 @@ function formatDateBilingual(dateStr, timeStr, isMn, isDraft, updatedAtStr, t) {
     return { primary, sub };
   }
 
-  if (!dateStr) return { primary: isMn ? "Тун удахгүй" : "Coming soon", sub: "" };
+  if (!dateStr) return { primary: isMn ? "Удахгүй" : "Coming soon", sub: "" };
   const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return { primary: isMn ? "Тун удахгүй" : "Coming soon", sub: "" };
+  if (isNaN(d.getTime())) return { primary: isMn ? "Удахгүй" : "Coming soon", sub: "" };
 
   const dayName = t(WEEKDAY_KEYS[d.getDay()]);
   const primary = monthLabel(d);
@@ -260,7 +260,7 @@ export default function EventsManagementPage() {
       .replace(/\s*\((?:хуулбар|copy)(?:\s*\d+)?\)\s*$/gi, "")
       .replace(/\s*-\s*(?:хуулбар|copy)(?:\s*\d+)?\s*$/gi, "")
       .trim();
-    const fallbackTitle = isMn ? "Эвент" : "Event";
+    const fallbackTitle = isMn ? "Арга хэмжээ" : "Event";
     const cloneTitle = isMn
       ? `${baseTitle || fallbackTitle} (хуулбар)`
       : `${baseTitle || fallbackTitle} (Copy)`;
@@ -483,7 +483,7 @@ export default function EventsManagementPage() {
               data-search
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isMn ? "Эвент хайх" : "Search events"}
+              placeholder={isMn ? "Арга хэмжээ хайх" : "Search events"}
               style={{
                 flex: 1,
                 minWidth: 0,
@@ -557,7 +557,7 @@ export default function EventsManagementPage() {
       >
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", padding: "18px 18px 14px" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: "18px", fontWeight: 700, color: "var(--bd-white)" }}>
-            {isMn ? "Эвентүүд" : "Events"}
+            {isMn ? "Арга хэмжээнүүд" : "Events"}
           </h2>
         </div>
 
@@ -574,7 +574,7 @@ export default function EventsManagementPage() {
                 background: "var(--bd-ink-800)",
               }}
             >
-              <span>{isMn ? "Эвент" : "Event"}</span>
+              <span>{isMn ? "Арга хэмжээ" : "Event"}</span>
               <span>{isMn ? "Огноо, цаг" : "Date and time"}</span>
               <span>{isMn ? "Байршил" : "Location"}</span>
               <span>{isMn ? "Зарагдсан" : "Sold"}</span>
@@ -584,7 +584,7 @@ export default function EventsManagementPage() {
 
             {/* Table Rows */}
             {loading ? (
-              <GlobalLoader fullScreen={false} message={isMn ? "Уншиж байна..." : "Loading events..."} />
+              <GlobalLoader fullScreen={false} message={isMn ? "Арга хэмжээнүүдийг ачаалж байна..." : "Loading events..."} />
             ) : currentList.length === 0 ? (
               <p
                 data-empty
@@ -596,7 +596,7 @@ export default function EventsManagementPage() {
                   color: "var(--bd-gray-600)",
                 }}
               >
-                {isMn ? "Илэрц олдсонгүй" : "No results found"}
+                {isMn ? "Илэрц алга" : "No results found"}
               </p>
             ) : (
               currentList.map((ev) => {
@@ -819,7 +819,7 @@ export default function EventsManagementPage() {
                   router.push(`/EventDetailOrganiser?eventId=${activeMenu.event._id}`);
                 }}
               >
-                {isMn ? "Үзэх" : "View"}
+                {isMn ? "Харах" : "View"}
               </button>
             )}
 
@@ -1038,7 +1038,7 @@ export default function EventsManagementPage() {
                       cursor: "pointer",
                     }}
                   >
-                    {isMn ? "Болих" : "Cancel"}
+                    {isMn ? "Цуцлах" : "Cancel"}
                   </button>
                 </div>
               </>

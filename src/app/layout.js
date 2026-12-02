@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import "./bondy-prototype.css";
@@ -13,30 +13,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+});
+
 import AppToaster from "@/components/AppToaster";
 import LocationManager from "@/components/LocationManager";
 import { SocketProvider } from "@/context/SocketContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AuthGuardProvider } from "@/context/AuthGuardContext";
 import AuthRequiredModal from "@/components/Modal/AuthRequiredModal";
-import GoogleProvider from "@/components/GoogleProvider";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="mn">
+      <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable}`}>
         <AppToaster />
         <LocationManager />
-        <GoogleProvider>
-          <LanguageProvider>
-            <SocketProvider>
-              <AuthGuardProvider>
-                {children}
-                <AuthRequiredModal />
-              </AuthGuardProvider>
-            </SocketProvider>
-          </LanguageProvider>
-        </GoogleProvider>
+        <LanguageProvider>
+          <SocketProvider>
+            <AuthGuardProvider>
+              {children}
+              <AuthRequiredModal />
+            </AuthGuardProvider>
+          </SocketProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

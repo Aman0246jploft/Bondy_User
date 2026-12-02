@@ -362,7 +362,7 @@ export default function CoursesManagementPage() {
 
   const isPastTab = activeTab === "past";
   const dateColHeader = isPastTab
-    ? (isMn ? "Дууссан огноо" : "End date")
+    ? (isMn ? "Дуусах огноо" : "End date")
     : (isMn ? "Эхлэх огноо" : "Start date");
 
   return (
@@ -547,7 +547,7 @@ export default function CoursesManagementPage() {
         <section className="lm-panel" data-past={isPastTab ? "1" : "0"}>
           {/* Header Row */}
           <div className="lm-row og-head">
-            <span>{isMn ? "Нэр" : "Course"}</span>
+            <span>{isMn ? "Сургалт" : "Course"}</span>
             <span>{dateColHeader}</span>
             <span>{isMn ? "Бүртгүүлсэн" : "Registered"}</span>
             {/* Status column commented out for now */}
@@ -557,7 +557,7 @@ export default function CoursesManagementPage() {
 
           {/* Loading State */}
           {loading && (
-            <GlobalLoader fullScreen={false} message={isMn ? "Сургалтын жагсаалтыг уншиж байна..." : "Loading courses..."} />
+            <GlobalLoader fullScreen={false} message={isMn ? "Сургалтуудыг ачаалж байна..." : "Loading courses..."} />
           )}
 
           {/* Empty State */}
@@ -741,7 +741,7 @@ export default function CoursesManagementPage() {
                 }
               }}
             >
-              {isMn ? "Үзэх" : "View"}
+              {isMn ? "Харах" : "View"}
             </button>
 
             {/* Share */}
@@ -771,7 +771,7 @@ export default function CoursesManagementPage() {
                 className="lm-mi"
                 onClick={() => openPromoModal(activeMenu.course)}
               >
-                {isMn ? "Сурталчилгаа" : "Promote"}
+                {isMn ? "Сурталчлах" : "Promote"}
               </button>
             )}
 
@@ -964,7 +964,7 @@ export default function CoursesManagementPage() {
                       cursor: "pointer",
                     }}
                   >
-                    {isMn ? "Болих" : "Cancel"}
+                    {isMn ? "Цуцлах" : "Cancel"}
                   </button>
                 </div>
               </>

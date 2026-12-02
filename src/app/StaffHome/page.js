@@ -26,7 +26,11 @@ const isDuplicateScanResult = (ticketData, rawMsg = "") => {
       msg.includes("duplicate") ||
       msg.includes("аль хэдийн бүртгэгдсэн") ||
       msg.includes("аль хэдийн ашиглагдсан") ||
-      msg.includes("давхардсан")
+      msg.includes("давхардсан") ||
+      msg.includes("ирц бүртгэгдсэн") ||
+      msg.includes("ирц бүртгэсэн") ||
+      msg.includes("ирц аль хэдийн") ||
+      msg.includes("уншуулсан")
     ) {
       return true;
     }
@@ -45,7 +49,11 @@ const isDuplicateScanResult = (ticketData, rawMsg = "") => {
       err.includes("already checked in today") ||
       err.includes("аль хэдийн бүртгэгдсэн") ||
       err.includes("аль хэдийн ашиглагдсан") ||
-      err.includes("давхардсан")
+      err.includes("давхардсан") ||
+      err.includes("ирц бүртгэгдсэн") ||
+      err.includes("ирц бүртгэсэн") ||
+      err.includes("ирц аль хэдийн") ||
+      err.includes("уншуулсан")
     );
   }
   return false;
@@ -377,7 +385,7 @@ function StaffHome() {
           }
           toast.error(
             isMn
-              ? "⚠️ Давхардсан уншилт! Энэ тасалбар аль хэдийн бүртгэгдсэн байна."
+              ? "⚠️ Энэ тасалбарыг өмнө нь уншуулсан байна!"
               : "⚠️ Duplicate scan! This ticket has already been used.",
             { id: "scan-toast", duration: 5000 }
           );
@@ -403,7 +411,7 @@ function StaffHome() {
           }
           toast.error(
             isMn
-              ? "⚠️ Давхардсан уншилт! Энэ тасалбар аль хэдийн бүртгэгдсэн байна."
+              ? "⚠️ Энэ тасалбарыг өмнө нь уншуулсан байна!"
               : "⚠️ Duplicate scan! This ticket has already been used.",
             { id: "scan-toast", duration: 5000 }
           );
@@ -430,7 +438,7 @@ function StaffHome() {
         }
         toast.error(
           isMn
-            ? "⚠️ Давхардсан уншилт! Энэ тасалбар аль хэдийн бүртгэгдсэн байна."
+            ? "⚠️ Энэ тасалбарыг өмнө нь уншуулсан байна!"
             : "⚠️ Duplicate scan! This ticket has already been used.",
           { id: "scan-toast", duration: 5000 }
         );
@@ -2128,15 +2136,15 @@ function StaffHome() {
                   <div className="duplicate-scan-card">
                     <div className="duplicate-scan-icon">⚠️</div>
                     <div className="duplicate-scan-title">
-                      {t("duplicateScanBanner") || (isMn ? "Энэ тасалбар аль хэдийн ашиглагдсан байна!" : "This ticket has already been used / scanned!")}
+                      {t("duplicateScanBanner") || (isMn ? "Энэ тасалбарыг ашигласан / уншуулсан байна!" : "This ticket has already been used / scanned!")}
                     </div>
                     <div className="duplicate-scan-desc">
-                      {t("duplicateScanDesc") || (isMn ? "Анхааруулга: Энэхүү тасалбарыг өмнө нь уншуулж бүртгэсэн байна. Дахин нэвтрүүлэх боломжгүй." : "Warning: This ticket was already scanned and checked in. Entry should be denied.")}
+                      {t("duplicateScanDesc") || (isMn ? "Анхаар: Энэ тасалбараар ирц бүртгэсэн байна. Дахин нэвтрүүлж болохгүй." : "Warning: This ticket was already scanned and checked in. Entry should be denied.")}
                     </div>
                     {checkedInTimestamp && (
                       <div className="duplicate-scan-time-badge">
                         <span>🕒</span>
-                        <span>{t("previouslyCheckedInAt") || (isMn ? "Өмнө нь бүртгэгдсэн:" : "Previously checked in at:")} {checkedInTimestamp}</span>
+                        <span>{t("previouslyCheckedInAt") || (isMn ? "Өмнө нь ирц бүртгэсэн цаг:" : "Previously checked in at:")} {checkedInTimestamp}</span>
                       </div>
                     )}
                   </div>
@@ -2254,7 +2262,7 @@ function StaffHome() {
                     }}
                   >
                     {isDuplicate
-                      ? (t("closeDenyEntry") || (isMn ? "Хаах (Нэвтрүүлэхгүй)" : "Close (Deny Entry)"))
+                      ? (t("closeDenyEntry") || (isMn ? "Хаах (нэвтрүүлэхгүй)" : "Close (Deny Entry)"))
                       : (t("close") || "Close")}
                   </button>
                 </div>

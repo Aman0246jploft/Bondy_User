@@ -10,6 +10,7 @@ import GuestRoute from "@/components/GuestRoute";
 import Header from "@/components/Header";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGoogleLogin } from "@react-oauth/google";
+import GoogleProvider from "@/components/GoogleProvider";
 
 function writeLocal(key, value) {
   try {
@@ -22,7 +23,7 @@ function writeLocal(key, value) {
   }
 }
 
-export default function Page() {
+function LoginContent() {
   const router = useRouter();
   const { t, language } = useLanguage();
   const [show, setShow] = useState(false);
@@ -550,7 +551,7 @@ export default function Page() {
                     {/* Apple */}
                     <button
                       type="button"
-                      onClick={() => toast(language === "mn" ? "Тун удахгүй" : "Coming soon")}
+                      onClick={() => toast(language === "mn" ? "Удахгүй" : "Coming soon")}
                       className="lg-social-btn"
                       title="Apple login coming soon"
                     >
@@ -609,5 +610,13 @@ export default function Page() {
         </section>
       </main>
     </GuestRoute>
+  );
+}
+
+export default function Page() {
+  return (
+    <GoogleProvider>
+      <LoginContent />
+    </GoogleProvider>
   );
 }

@@ -211,7 +211,7 @@ export default function OrganizerProfilePage() {
     else if (!/^\d{6,}$/.test(phone)) e.phone = isMn ? "Утасны дугаар буруу байна." : "Invalid phone number.";
 
     const email = String(form.email || "").trim();
-    if (!email) e.email = isMn ? "Имэйл хаягаа бичнэ үү." : "Email is required.";
+    if (!email) e.email = isMn ? "Имэйл хаягаа оруулна уу." : "Email is required.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = isMn ? "Имэйл хаяг буруу байна." : "Invalid email address.";
 
     const social = String(form.social || "").trim();
@@ -562,8 +562,8 @@ export default function OrganizerProfilePage() {
       closeImgSheet();
     } catch (err) {
       console.error("Image upload failed:", err);
-      toast.error(isMn ? "Зураг хадгалахад алдаа гарлаа" : "Failed to upload image");
-      setImgErr(err?.response?.data?.message || (isMn ? "Зураг хуулахад алдаа гарлаа" : "Image upload failed"));
+      toast.error(isMn ? "Зургийг оруулж чадсангүй." : "Failed to upload image");
+      setImgErr(err?.response?.data?.message || (isMn ? "Зургийг оруулж чадсангүй." : "Image upload failed"));
     } finally {
       setUploadingImage(false);
     }
@@ -826,7 +826,7 @@ export default function OrganizerProfilePage() {
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              {isMn ? "Нийтийн хуудсыг харах" : "View public page"}
+              {isMn ? "Нийтэд харагдах хуудсыг үзэх" : "View public page"}
             </Link>
           </div>
         </div>
@@ -1072,7 +1072,7 @@ export default function OrganizerProfilePage() {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              {isMn ? "Хадгалагдлаа" : "Saved"}
+              {isMn ? "Хадгалсан" : "Saved"}
             </span>
           )}
         </div>
@@ -1239,7 +1239,7 @@ export default function OrganizerProfilePage() {
                     onClick={() => setSheetStep("choose")}
                     style={{ flex: 1 }}
                   >
-                    {isMn ? "Цуцлах" : "Back"}
+                    {isMn ? "Буцах" : "Back"}
                   </button>
                   <button
                     type="button"
@@ -1285,7 +1285,7 @@ export default function OrganizerProfilePage() {
                     onClick={() => setSheetStep("adjust")}
                     style={{ flex: 1 }}
                   >
-                    {isMn ? "Цуцлах" : "Back"}
+                    {isMn ? "Буцах" : "Back"}
                   </button>
                   <button
                     type="button"
@@ -1297,7 +1297,7 @@ export default function OrganizerProfilePage() {
                     {uploadingImage && <span className="pe-sp" />}
                     {uploadingImage
                       ? isMn
-                        ? "Хадгалж байна…"
+                        ? "Байршуулж байна…"
                         : "Uploading…"
                       : isMn
                         ? "Хадгалах"
@@ -1343,7 +1343,7 @@ export default function OrganizerProfilePage() {
                     onClick={handleRemoveImage}
                     style={{ flex: 1 }}
                   >
-                    {isMn ? "Устгах" : "Remove"}
+                    {isMn ? "Хасах" : "Remove"}
                   </button>
                 </div>
               </>

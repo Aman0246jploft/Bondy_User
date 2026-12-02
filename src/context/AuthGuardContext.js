@@ -121,6 +121,7 @@ export function AuthGuardProvider({ children }) {
           response?.message === "This account has been deactivated." ||
           response?.message === "Your account has been disabled. Please contact support." ||
           response?.message?.includes("идэвхгүй болсон") ||
+          response?.message?.includes("идэвхгүй болгосон") ||
           response?.message?.includes("deactivated") ||
           response?.message?.includes("disabled") ||
           response?.data?.user?.isDisable
@@ -139,7 +140,8 @@ export function AuthGuardProvider({ children }) {
           err?.response?.data?.code === "ACCOUNT_DISABLED" ||
           errMsg.includes("deactivated") ||
           errMsg.includes("disabled") ||
-          errMsg.includes("идэвхгүй болсон")
+          errMsg.includes("идэвхгүй болсон") ||
+          errMsg.includes("идэвхгүй болгосон")
         ) {
           localStorage.removeItem("token");
           localStorage.removeItem("userProfile");
