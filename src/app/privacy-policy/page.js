@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 
 import React, { useEffect, useState } from "react";
 import globalSettingApi from "@/api/globalSettingApi";

@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import React, { useState, useEffect, useRef } from "react";
 import { Spinner, Modal } from "react-bootstrap";
 import toast from "react-hot-toast";

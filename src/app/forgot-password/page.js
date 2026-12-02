@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";

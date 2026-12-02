@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy-styles";
 import React, { useEffect, useState, Suspense, useRef } from "react";
 import { Col, Row, Spinner } from "react-bootstrap";
 import { useSearchParams } from "next/navigation";
