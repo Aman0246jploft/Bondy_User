@@ -979,7 +979,7 @@ function ProgramDetailsContent() {
 
           {/* Mobile title overlay */}
           <div className="bd-hero-ttl" style={{ position: "absolute", left: 16, right: 16, bottom: 18 }}>
-            <h1 style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: 24, fontWeight: 700, lineHeight: 1.18, letterSpacing: "-.02em", color: "var(--bd-white)", textShadow: "0 2px 14px rgba(0,0,0,.6)" }}>
+            <h1 style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: 24, fontWeight: 700, lineHeight: 1.18, letterSpacing: "-.02em", color: "var(--bd-white)", textShadow: "0 2px 14px rgba(0,0,0,.6)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
               {courseTitle}
             </h1>
           </div>
@@ -993,7 +993,7 @@ function ProgramDetailsContent() {
 
             {/* Desktop Title Block */}
             <div className="bd-titleblock" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20 }}>
-              <h1 className="bd-h1" style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: "clamp(28px, 2.55vw, 32px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", color: "var(--bd-white)", maxWidth: "22ch" }}>
+              <h1 className="bd-h1" style={{ margin: 0, fontFamily: "var(--bd-font-ui)", fontSize: "clamp(28px, 2.55vw, 32px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", color: "var(--bd-white)", minWidth: 0, flex: "1 1 auto", maxWidth: "100%", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                 {courseTitle}
               </h1>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 10, flexShrink: 0, marginTop: 5 }}>
@@ -1094,8 +1094,8 @@ function ProgramDetailsContent() {
             {shortdesc && (
               <section>
                 <h2 className="bd-h3">{t("pdOverview")}</h2>
-                <div className="bd-card">
-                  <p className="bd-body">{shortdesc}</p>
+                <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
+                  <p className="bd-body" style={{ whiteSpace: "pre-line", overflowWrap: "anywhere", wordBreak: "break-word" }}>{shortdesc}</p>
                 </div>
               </section>
             )}
@@ -1104,10 +1104,13 @@ function ProgramDetailsContent() {
             {longdesc && (
               <section>
                 <h2 className="bd-h3">{t("pdAbout")}</h2>
-                <div className="bd-card">
+                <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
                   <p
                     className="bd-body bd-more"
                     style={{
+                      whiteSpace: "pre-line",
+                      overflowWrap: "anywhere",
+                      wordBreak: "break-word",
                       maxHeight: expandedAbout ? "none" : 120,
                       overflow: "hidden",
                       position: "relative",

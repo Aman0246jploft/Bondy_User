@@ -812,7 +812,7 @@ function CompleteProfileContent() {
                     </div>
                   </div>
 
-                  <Link href="/(OrganizerAdmin)/dashboard" className="lg-submit" style={{ textDecoration: "none" }}>
+                  <Link href="/Dashboard" className="lg-submit" style={{ textDecoration: "none" }}>
                     {isMn ? "Хяналтын самбар руу" : "Go to dashboard"}
                   </Link>
 

@@ -3136,6 +3136,8 @@ footer.bd-footer .bd-footer-link {
   color: var(--bd-gray-600);
   margin-bottom: 16px;
   flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bd-hero-detail {
@@ -3206,6 +3208,8 @@ footer.bd-footer .bd-footer-link {
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--bd-white);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bd-h3 {
