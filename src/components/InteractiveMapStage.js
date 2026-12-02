@@ -310,7 +310,12 @@ export default function InteractiveMapStage({
       const btn = document.createElement("button");
       btn.type = "button";
       const isSel = item.id === selectedId;
-      btn.className = `bd-map-pin ${isSel ? "active" : ""}`;
+      const isCourse =
+        item.type === "course" ||
+        item.listingType === "course" ||
+        Boolean(item.href?.includes("/programDetails")) ||
+        Boolean(item.raw?.courseTitle);
+      btn.className = `bd-map-pin ${isCourse ? "is-course" : "is-event"} ${isSel ? "active" : ""}`;
       btn.style.position = "absolute";
       btn.style.pointerEvents = "auto";
       btn.style.zIndex = isSel ? "999" : "5";
@@ -514,11 +519,16 @@ export default function InteractiveMapStage({
           const safeSrc = escapeHtmlAttr(thumbSrc);
           const safeAlt = escapeHtmlAttr(item.title || "");
           const safeFallback = escapeHtmlAttr(DEFAULT_MAP_POSTER);
+          const isCourse =
+            item.type === "course" ||
+            item.listingType === "course" ||
+            Boolean(item.href?.includes("/programDetails")) ||
+            Boolean(item.raw?.courseTitle);
           const icon = L.divIcon({
             className: "leaflet-bondy-div-icon",
-            html: `<button type="button" class="bd-map-pin ${isSel ? "active" : ""}" style="position:static;"><img src="${safeSrc}" alt="${safeAlt}" class="${isFallback ? "is-fallback" : ""}" onerror="this.onerror=null;this.src='${safeFallback}';this.classList.add('is-fallback');" /></button>`,
-            iconSize: [46, 52],
-            iconAnchor: [23, 52],
+            html: `<button type="button" class="bd-map-pin ${isCourse ? "is-course" : "is-event"} ${isSel ? "active" : ""}" style="position:static;transform:rotate(-45deg);"><img src="${safeSrc}" alt="${safeAlt}" class="${isFallback ? "is-fallback" : ""}" onerror="this.onerror=null;this.src='${safeFallback}';this.classList.add('is-fallback');" /></button>`,
+            iconSize: [46, 54],
+            iconAnchor: [23, 54],
           });
 
           const marker = L.marker([item.mapLat, item.mapLng], { icon }).addTo(lmap);
