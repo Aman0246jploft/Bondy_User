@@ -2915,20 +2915,28 @@ footer.bd-footer .bd-footer-link {
 
 .bd-map-pin {
   position: absolute;
-  transform: translate(-50%, -100%);
+  transform: translate(-50%, -115%) rotate(-45deg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 999px;
-  border: 2.5px solid rgba(255, 255, 255, 0.94);
-  background: #16181f;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 50% 50% 50% 0;
+  border: none;
+  background: #c1df3a;
   color: #fff;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .55);
-  transition: border-color 140ms var(--bd-ease), box-shadow 140ms var(--bd-ease), transform 160ms var(--bd-ease);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+  transition: background 140ms var(--bd-ease), filter 140ms var(--bd-ease), transform 160ms var(--bd-ease);
+}
+
+.bd-map-pin.is-event {
+  background: #c1df3a;
+}
+
+.bd-map-pin.is-course {
+  background: #5d7df5;
 }
 
 .bd-map-pin img {
@@ -2937,41 +2945,26 @@ footer.bd-footer .bd-footer-link {
   border-radius: 999px;
   object-fit: cover;
   display: block;
+  background: #16181f;
+  transform: rotate(45deg);
   pointer-events: none;
 }
 
 .bd-map-pin img.is-fallback {
   object-fit: contain;
-  padding: 8px;
-}
-
-.bd-map-pin::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 10px;
-  height: 10px;
-  transform: translateX(-50%) rotate(45deg);
-  background: rgba(255, 255, 255, 0.94);
-  border-right: 1px solid rgba(0, 0, 0, 0.2);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-  transition: background 140ms var(--bd-ease);
+  padding: 6px;
 }
 
 .bd-map-pin:hover,
 .bd-map-pin.active {
-  border-color: var(--acc, #23ada4);
-  box-shadow: 0 0 0 3px rgba(35, 173, 164, 0.35), 0 10px 24px rgba(0, 0, 0, 0.65);
-  transform: translate(-50%, -100%) scale(1.14);
+  background: var(--acc, #23ada4);
+  filter: drop-shadow(0 0 6px rgba(35, 173, 164, 0.5)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
+  transform: translate(-50%, -115%) rotate(-45deg) scale(1.14);
   z-index: 999;
 }
 
-.bd-map-pin:hover::after,
-.bd-map-pin.active::after {
-  background: var(--acc, #23ada4);
-  border-right-color: var(--acc, #23ada4);
-  border-bottom-color: var(--acc, #23ada4);
+.bd-map-pin.active img {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
 }
 
 .leaflet-bondy-div-icon {
