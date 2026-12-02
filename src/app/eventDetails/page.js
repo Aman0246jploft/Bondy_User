@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo, useCallback, Suspense } from "react";
+import { useEffect, useState, useMemo, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -512,6 +512,7 @@ function EventDetailsContent() {
   const [shareUrl, setShareUrl] = useState("");
   const [ticketQtys, setTicketQtys] = useState({});
   const [expandedDetails, setExpandedDetails] = useState(false);
+  const detailsSectionRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -1442,7 +1443,7 @@ function EventDetailsContent() {
 
             {/* Detailed Information */}
             {event.longdesc && (
-              <section>
+              <section ref={detailsSectionRef} style={{ scrollMarginTop: 100 }}>
                 <h2 className="bd-h3">{t("evtDetails")}</h2>
                 <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
                   <p
@@ -1463,7 +1464,15 @@ function EventDetailsContent() {
                     <button
                       type="button"
                       className="bd-morebtn"
-                      onClick={() => setExpandedDetails((prev) => !prev)}
+                      onClick={() => {
+                        const collapsing = expandedDetails;
+                        setExpandedDetails((prev) => !prev);
+                        if (collapsing) {
+                          requestAnimationFrame(() => {
+                            detailsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                          });
+                        }
+                      }}
                       style={{
                         marginTop: 10,
                         padding: 0,

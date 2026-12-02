@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo, useCallback, Suspense } from "react";
+import { useEffect, useState, useMemo, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -508,6 +508,7 @@ function ProgramDetailsContent() {
   const [selectedBatchId, setSelectedBatchId] = useState("");
   const [selectedPassType, setSelectedPassType] = useState(""); // "" | "1month" | "3month"
   const [expandedAbout, setExpandedAbout] = useState(false);
+  const aboutSectionRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -1102,7 +1103,7 @@ function ProgramDetailsContent() {
 
             {/* About the Course (Expandable longdesc) */}
             {longdesc && (
-              <section>
+              <section ref={aboutSectionRef} style={{ scrollMarginTop: 100 }}>
                 <h2 className="bd-h3">{t("pdAbout")}</h2>
                 <div className="bd-card" style={{ minWidth: 0, maxWidth: "100%" }}>
                   <p
@@ -1123,7 +1124,15 @@ function ProgramDetailsContent() {
                     <button
                       type="button"
                       className="bd-morebtn"
-                      onClick={() => setExpandedAbout(!expandedAbout)}
+                      onClick={() => {
+                        const collapsing = expandedAbout;
+                        setExpandedAbout((prev) => !prev);
+                        if (collapsing) {
+                          requestAnimationFrame(() => {
+                            aboutSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                          });
+                        }
+                      }}
                       style={{
                         marginTop: 10,
                         padding: 0,
