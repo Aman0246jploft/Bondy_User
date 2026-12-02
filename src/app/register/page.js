@@ -12,6 +12,7 @@ import GuestRoute from "@/components/GuestRoute";
 import Header from "@/components/Header";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGoogleLogin } from "@react-oauth/google";
+import GoogleProvider from "@/components/GoogleProvider";
 
 const STRONG_PASSWORD_REGEX =
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$&*~%^()_+=\[\]{};:<>|./?,-]).{8,}$/;
@@ -769,7 +770,7 @@ function RegisterForm() {
             {/* Apple */}
             <button
               type="button"
-              onClick={() => toast(language === "mn" ? "Тун удахгүй" : "Coming soon")}
+              onClick={() => toast(language === "mn" ? "Удахгүй" : "Coming soon")}
               className="lg-social-btn"
               title="Apple login coming soon"
             >
@@ -818,16 +819,18 @@ function RegisterForm() {
 
 export default function Page() {
   return (
-    <Suspense
-      fallback={
-        <div className="lg-shell">
-          <div className="lg-panel" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span className="lg-spin" />
+    <GoogleProvider>
+      <Suspense
+        fallback={
+          <div className="lg-shell">
+            <div className="lg-panel" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span className="lg-spin" />
+            </div>
           </div>
-        </div>
-      }
-    >
-      <RegisterForm />
-    </Suspense>
+        }
+      >
+        <RegisterForm />
+      </Suspense>
+    </GoogleProvider>
   );
 }

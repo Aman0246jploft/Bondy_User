@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  compress: true,
   experimental: {
     reactCompiler: true,
+    optimizePackageImports: ["lucide-react", "react-icons", "framer-motion"],
   },
   outputFileTracingRoot: '.',
   eslint: {

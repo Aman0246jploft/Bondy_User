@@ -127,7 +127,7 @@ export default function RootLayout({ children }) {
       return isMn ? "Эвентийн удирдлага" : "Event management";
     }
     if (pathname.includes("/EventDetailOrganiser")) {
-      return isMn ? "Эвент" : "Events";
+      return isMn ? "Арга хэмжээнүүд" : "Events";
     }
     if (pathname.includes("/BasicInfo")) {
       const q = new URLSearchParams(editorQuery);
@@ -151,10 +151,10 @@ export default function RootLayout({ children }) {
       return isMn ? "Зурвас" : "Messages";
     }
     if (pathname.includes("/Earnings")) {
-      return isMn ? "Орлого ба татан авалт" : "Earnings & payouts";
+      return isMn ? "Орлого ба шилжүүлэг" : "Earnings & payouts";
     }
     if (pathname.includes("/Analytics") || pathname.includes("/Analytic")) {
-      return isMn ? "Аналитик" : "Analytics";
+      return isMn ? "Статистик" : "Analytics";
     }
     if (pathname.includes("/Verifiedprofile")) {
       return isMn ? "Баталгаажуулалт" : "Verification";
@@ -171,7 +171,7 @@ export default function RootLayout({ children }) {
     if (pathname.includes("/SupportTickets")) {
       return t("hcTitle");
     }
-    return isMn ? "Зохион байгуулагч" : "Organizer Portal";
+    return isMn ? "Зохион байгуулагчийн хэсэг" : "Organizer Portal";
   };
 
   const title = getPageTitle();
@@ -564,13 +564,13 @@ export default function RootLayout({ children }) {
           >
             {[
               { id: "dash", label: isMn ? "Хянах самбар" : "Dashboard", href: "/Dashboard" },
-              { id: "events", label: isMn ? "Эвент" : "Event", href: "/EventsManagement" },
+              { id: "events", label: isMn ? "Арга хэмжээ" : "Event", href: "/EventsManagement" },
               { id: "learning", label: isMn ? "Сургалт" : "Course", href: "/CoursesManagement" },
               { id: "bookings", label: t("obNav"), href: "/OrganizerCustomerBookings" },
               { id: "staff", label: isMn ? "Ажилтнууд" : "Staff", href: "/Staff" },
               { id: "messages", label: isMn ? "Зурвас" : "Messages", href: "/Message", badge: unreadMessageCount },
-              { id: "payouts", label: isMn ? "Орлого ба татан авалт" : "Earnings & payouts", href: "/Earnings" },
-              { id: "analytics", label: isMn ? "Аналитик" : "Analytics", href: "/Analytics" },
+              { id: "payouts", label: isMn ? "Орлого ба шилжүүлэг" : "Earnings & payouts", href: "/Earnings" },
+              { id: "analytics", label: isMn ? "Статистик" : "Analytics", href: "/Analytics" },
               { id: "verify", label: isMn ? "Баталгаажуулалт" : "Verification", href: "/Verifiedprofile" },
               { id: "myorders", label: isMn ? "Миний захиалга" : "My bookings", href: "/MyTicketsOrganiser" },
               { id: "profile", label: isMn ? "Профайл" : "Profile", href: "/OrganizerProfile" },

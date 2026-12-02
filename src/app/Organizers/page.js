@@ -271,11 +271,11 @@ function OrganizersContent() {
               fontWeight: 600,
             }}
           >
-            {t("organizersFeaturedFirst") || "Онцлох нь эхэлж"}
+            {t("organizersFeaturedFirst") || "Онцлох зарыг эхэнд харуулах"}
             <button
               type="button"
               onClick={() => setFeatured(false)}
-              aria-label={t("organizersClearFilter") || "Шүүлтийг цэвэрлэх"}
+              aria-label={t("organizersClearFilter") || "Шүүлтүүр арилгах"}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -503,7 +503,7 @@ function OrganizersContent() {
               color: "var(--bd-white, #FFFFFF)",
             }}
           >
-            {t("organizersNoResults") || "Үр дүн олдсонгүй"}
+            {t("organizersNoResults") || "Илэрц алга"}
           </b>
           <span
             style={{

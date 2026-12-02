@@ -904,9 +904,9 @@ function ExploreContent() {
         } catch (err) { }
 
         if (isFav) {
-          toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хасагдлаа" : "Removed from Favourites");
+          toast.success(language === "mn" ? "Хадгалсан жагсаалтаас хаслаа." : "Removed from Favourites");
         } else {
-          toast.success(language === "mn" ? "Хадгалсан жагсаалтад нэмэгдлээ" : "Added to Favourites");
+          toast.success(language === "mn" ? "Хадгаллаа" : "Added to Favourites");
         }
 
         return next;
@@ -1727,12 +1727,8 @@ function ExploreContent() {
                       {/* Image cover with dark gradient */}
                       <EventCardImage src={evt.image} fallback={DEFAULT_FALLBACK_IMAGE} />
 
-                      {/* Live / Promo badge */}
-                      {(evt.status === "Live" || String(evt.status).toLowerCase() === "live" || evt.raw?.status === "Live") ? (
-                        <span className="el-c-promo" style={{ background: "#098D8A" }}>
-                          {language === "en" ? "LIVE" : "ШУУД"}
-                        </span>
-                      ) : evt.promo ? (
+                      {/* Promo badge */}
+                      {evt.promo ? (
                         <span className="el-c-promo">{t("featuredBadge")}</span>
                       ) : null}
 
@@ -1845,7 +1841,7 @@ function ExploreContent() {
                   {isLoadingMore ? (
                     <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                       <span className="op-spin" style={{ width: 16, height: 16, borderWidth: 2 }} />
-                      <span>{language === "mn" ? "Уншиж байна…" : "Loading…"}</span>
+                      <span>{language === "mn" ? "Ачаалж байна…" : "Loading…"}</span>
                     </span>
                   ) : (
                     t("showMore")
@@ -1897,9 +1893,7 @@ function ExploreContent() {
                       <span>{item.venue}</span>
                       <span className="bd-mr-f">
                         <i>{item.priceText}</i>
-                        {(item.status === "Live" || String(item.status).toLowerCase() === "live" || item.raw?.status === "Live") ? (
-                          <em style={{ background: "#098D8A", color: "#fff" }}>{language === "en" ? "LIVE" : "ШУУД"}</em>
-                        ) : item.promo ? (
+                        {item.promo ? (
                           <em>{t("featuredBadge")}</em>
                         ) : null}
                       </span>
@@ -1941,7 +1935,7 @@ function ExploreContent() {
                     {isLoadingMore ? (
                       <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                         <span className="op-spin" style={{ width: 14, height: 14, borderWidth: 2 }} />
-                        <span>{language === "mn" ? "Уншиж байна…" : "Loading…"}</span>
+                        <span>{language === "mn" ? "Ачаалж байна…" : "Loading…"}</span>
                       </span>
                     ) : (
                       t("showMore")

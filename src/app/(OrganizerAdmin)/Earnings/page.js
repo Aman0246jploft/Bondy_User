@@ -39,15 +39,23 @@ function Page() {
     "Cancellation Deduction": t("cancellationDeduction") || "Cancellation Deduction",
     "Adjustment": t("adjustment"),
     "Referral Reward": t("referralReward"),
-    "Тасалбар борлуулалт": t("ticketSale") || "Тасалбар борлуулалт",
-    "Сургалт борлуулалт": t("courseSale") || "Сургалт борлуулалт",
+    "Тасалбарын борлуулалт": t("ticketSale") || "Тасалбарын борлуулалт",
+    "Тасалбар борлуулалт": t("ticketSale") || "Тасалбарын борлуулалт",
+    "Сургалтын борлуулалт": t("courseSale") || "Сургалтын борлуулалт",
+    "Сургалт борлуулалт": t("courseSale") || "Сургалтын борлуулалт",
     "Худалдан авалт": t("purchase") || "Худалдан авалт",
-    "Төлбөрийн хүсэлт": t("payoutRequest") || "Төлбөрийн хүсэлт",
-    "Төлбөр буцаагдсан": t("payoutRejected") || "Төлбөр буцаагдсан",
-    "Буцаан олголт": t("refund") || "Буцаан олголт",
+    "Орлого авах хүсэлт": t("payoutRequest") || "Орлого авах хүсэлт",
+    "Төлбөрийн хүсэлт": t("payoutRequest") || "Орлого авах хүсэлт",
+    "Шилжүүлсэн орлогыг буцаасан": t("payoutRejected") || "Шилжүүлсэн орлогыг буцаасан",
+    "Төлбөр буцаагдсан": t("payoutRejected") || "Шилжүүлсэн орлогыг буцаасан",
+    "Буцаалт": t("refund") || "Буцаалт",
+    "Буцаан олголт": t("refund") || "Буцаалт",
     "Цуцлалтын суутгал": t("cancellationDeduction") || "Цуцлалтын суутгал",
-    "Зохицуулалт": t("adjustment") || "Зохицуулалт",
-    "Урилгын шагнал": t("referralReward") || "Урилгын шагнал",
+    "Залруулга": t("adjustment") || "Залруулга",
+    "Зохицуулалт": t("adjustment") || "Залруулга",
+    "Урилгын урамшуулал": t("referralReward") || "Урилгын урамшуулал",
+    "Урилгын шагнал": t("referralReward") || "Урилгын урамшуулал",
+    "Урилга": t("referral") || "Урилга",
   };
 
   const TYPE_BADGE = {
@@ -70,15 +78,23 @@ function Page() {
     "Cancellation Deduction": "cancel",
     "Adjustment": "upcoming",
     "Referral Reward": "complete",
+    "Тасалбарын борлуулалт": "complete",
     "Тасалбар борлуулалт": "complete",
+    "Сургалтын борлуулалт": "complete",
     "Сургалт борлуулалт": "complete",
     "Худалдан авалт": "purchase",
+    "Орлого авах хүсэлт": "pending",
     "Төлбөрийн хүсэлт": "pending",
+    "Шилжүүлсэн орлогыг буцаасан": "cancel",
     "Төлбөр буцаагдсан": "cancel",
+    "Буцаалт": "cancel",
     "Буцаан олголт": "cancel",
     "Цуцлалтын суутгал": "cancel",
+    "Залруулга": "upcoming",
     "Зохицуулалт": "upcoming",
+    "Урилгын урамшуулал": "complete",
     "Урилгын шагнал": "complete",
+    "Урилга": "complete",
   };
 
   const formatAmount = (amount) => {
@@ -88,21 +104,21 @@ function Page() {
 
   const formatDescription = (desc) => {
     if (!desc) return "";
-    const isMongolian = t("ticketSale") === "Тасалбар борлуулалт";
+    const isMongolian = language === "mn" || t("ticketSale") === "Тасалбарын борлуулалт" || t("ticketSale") === "Тасалбар борлуулалт";
     if (isMongolian) {
-      if (desc.startsWith("Ticket Sale: ")) return `Тасалбар борлуулалт: ${desc.slice(13)}`;
-      if (desc.startsWith("Course Sale: ")) return `Сургалт борлуулалт: ${desc.slice(13)}`;
+      if (desc.startsWith("Ticket Sale: ")) return `Тасалбарын борлуулалт: ${desc.slice(13)}`;
+      if (desc.startsWith("Course Sale: ")) return `Сургалтын борлуулалт: ${desc.slice(13)}`;
       if (desc.startsWith("Event: ")) {
         const rest = desc.slice(7);
-        return `Арга хэмжээ: ${rest === "Unknown Event" ? "Тодорхойгүй арга хэмжээ" : rest}`;
+        return `Арга хэмжээ: ${rest === "Unknown Event" ? "Үл мэдэгдэх арга хэмжээ" : rest}`;
       }
       if (desc.startsWith("Course: ")) {
         const rest = desc.slice(8);
         return `Сургалт: ${rest === "Unknown Course" ? "Тодорхойгүй сургалт" : rest}`;
       }
-      if (desc.startsWith("Payout Request of ")) return `Төлбөрийн хүсэлт: ₮${desc.slice(18)}`;
-      if (desc.startsWith("Payout request of ")) return `Төлбөрийн хүсэлт: ₮${desc.slice(18)}`;
-      if (desc.startsWith("Payout Request: ")) return `Төлбөрийн хүсэлт: ${desc.slice(16)}`;
+      if (desc.startsWith("Payout Request of ")) return `Орлого авах хүсэлт: ₮${desc.slice(18)}`;
+      if (desc.startsWith("Payout request of ")) return `Орлого авах хүсэлт: ₮${desc.slice(18)}`;
+      if (desc.startsWith("Payout Request: ")) return `Орлого авах хүсэлт: ${desc.slice(16)}`;
       if (desc.startsWith("Payout rejected: ")) {
         const rest = desc.slice(17);
         return `Төлбөр татгалзагдсан: ${rest === "No reason provided" ? "Шалтгаан тодорхойгүй" : rest}`;
@@ -121,19 +137,24 @@ function Page() {
       }
       if (desc === "1st Successful Referral Reward - 10% Off") return "1 дэх амжилттай урилгын шагнал - 10% хөнгөлөлт";
       if (desc === "5th Successful Referral Reward - 25,000 MNT Off") return "5 дахь амжилттай урилгын шагнал - 25,000₮ хөнгөлөлт";
-      if (desc.startsWith("Referral Reward: ")) return `Урилгын шагнал: ${desc.slice(17)}`;
-      if (desc === "Referral Reward" || desc === "Referral") return "Урилгын шагнал";
+      if (desc.startsWith("Referral Reward: ")) return `Урилгын урамшуулал: ${desc.slice(17)}`;
+      if (desc === "Referral Reward") return "Урилгын урамшуулал";
+      if (desc === "Referral") return "Урилга";
     } else {
+      if (desc.startsWith("Тасалбарын борлуулалт: ")) return `Ticket Sale: ${desc.slice(23)}`;
       if (desc.startsWith("Тасалбар борлуулалт: ")) return `Ticket Sale: ${desc.slice(21)}`;
+      if (desc.startsWith("Сургалтын борлуулалт: ")) return `Course Sale: ${desc.slice(22)}`;
       if (desc.startsWith("Сургалт борлуулалт: ")) return `Course Sale: ${desc.slice(20)}`;
       if (desc.startsWith("Арга хэмжээ: ")) {
         const rest = desc.slice(13);
-        return `Event: ${rest === "Тодорхойгүй арга хэмжээ" ? "Unknown Event" : rest}`;
+        return `Event: ${rest === "Үл мэдэгдэх арга хэмжээ" || rest === "Тодорхойгүй арга хэмжээ" ? "Unknown Event" : rest}`;
       }
       if (desc.startsWith("Сургалт: ")) {
         const rest = desc.slice(9);
         return `Course: ${rest === "Тодорхойгүй сургалт" ? "Unknown Course" : rest}`;
       }
+      if (desc.startsWith("Орлого авах хүсэлт: ₮")) return `Payout Request of ${desc.slice(21)}`;
+      if (desc.startsWith("Орлого авах хүсэлт: ")) return `Payout Request: ${desc.slice(20)}`;
       if (desc.startsWith("Төлбөрийн хүсэлт: ₮")) return `Payout Request of ${desc.slice(19)}`;
       if (desc.startsWith("Төлбөрийн хүсэлт: ")) return `Payout Request: ${desc.slice(18)}`;
       if (desc.startsWith("Төлбөр татгалзагдсан: ")) {
@@ -148,8 +169,10 @@ function Page() {
         const rest = desc.slice(19);
         return `Cancellation Deduction: ${rest === "Захиалга цуцлагдсан" ? "Booking cancelled" : rest}`;
       }
+      if (desc.startsWith("Урилгын урамшуулал: ")) return `Referral Reward: ${desc.slice(20)}`;
       if (desc.startsWith("Урилгын шагнал: ")) return `Referral Reward: ${desc.slice(16)}`;
-      if (desc === "Урилгын шагнал") return "Referral Reward";
+      if (desc === "Урилгын урамшуулал" || desc === "Урилгын шагнал") return "Referral Reward";
+      if (desc === "Урилга") return "Referral";
     }
     return desc;
   };
@@ -363,7 +386,9 @@ function Page() {
         desc.startsWith("ticket sale") ||
         desc.startsWith("course sale") ||
         desc.startsWith("тасалбар борлуулалт") ||
-        desc.startsWith("сургалт борлуулалт")
+        desc.startsWith("тасалбарын борлуулалт") ||
+        desc.startsWith("сургалт борлуулалт") ||
+        desc.startsWith("сургалтын борлуулалт")
       );
     }
 
@@ -371,10 +396,13 @@ function Page() {
       return (
         typeUpper.includes("PAYOUT") ||
         rawType.includes("Төлбөрийн хүсэлт") ||
+        rawType.includes("Орлого авах хүсэлт") ||
         rawType.includes("Төлбөр буцаагдсан") ||
+        rawType.includes("Шилжүүлсэн орлогыг буцаасан") ||
         Boolean(item.payoutId) ||
         desc.includes("payout") ||
-        desc.includes("төлбөрийн хүсэлт")
+        desc.includes("төлбөрийн хүсэлт") ||
+        desc.includes("орлого авах хүсэлт")
       );
     }
 
@@ -385,11 +413,13 @@ function Page() {
         typeUpper.includes("FEE") ||
         rawType.includes("суутгал") ||
         rawType.includes("Зохицуулалт") ||
+        rawType.includes("Залруулга") ||
         rawType.includes("шимтгэл") ||
         desc.includes("deduction") ||
         desc.includes("adjustment") ||
         desc.includes("суутгал") ||
-        desc.includes("зохицуулалт")
+        desc.includes("зохицуулалт") ||
+        desc.includes("залруулга")
       );
     }
 
@@ -397,12 +427,16 @@ function Page() {
       return (
         typeUpper.includes("REFUND") ||
         typeUpper.includes("REJECT") ||
+        rawType.includes("Буцаалт") ||
         rawType.includes("Буцаан олголт") ||
         rawType.includes("буцаагдсан") ||
+        rawType.includes("буцаасан") ||
         desc.includes("refund") ||
         desc.includes("rejected") ||
+        desc.includes("буцаалт") ||
         desc.includes("буцаан") ||
         desc.includes("буцаагдсан") ||
+        desc.includes("буцаасан") ||
         desc.includes("татгалз")
       );
     }
@@ -413,13 +447,16 @@ function Page() {
         typeUpper.includes("REFERRAL") ||
         typeUpper.includes("COMMISSION") ||
         rawType.includes("Урилгын шагнал") ||
+        rawType.includes("Урилгын урамшуулал") ||
         rawType.includes("Сурталчилгаа") ||
+        rawType.includes("Урилга") ||
         rawType.includes("урилга") ||
         desc.includes("promo") ||
         desc.includes("promotion") ||
         desc.includes("referral") ||
         desc.includes("commission") ||
         desc.includes("урилга") ||
+        desc.includes("урамшуулал") ||
         desc.includes("сурталчил")
       );
     }
@@ -437,6 +474,8 @@ function Page() {
       typeUpper.includes("PROMO") ||
       typeUpper.includes("REFERRAL") ||
       rawType.includes("Урилгын шагнал") ||
+      rawType.includes("Урилгын урамшуулал") ||
+      rawType.includes("Урилга") ||
       rawType.includes("Сурталчилгаа") ||
       desc.includes("referral") ||
       (desc.includes("promo") && !desc.startsWith("ticket sale") && !desc.startsWith("course sale"))
@@ -446,9 +485,11 @@ function Page() {
 
     if (
       typeUpper.includes("REFUND") ||
+      rawType.includes("Буцаалт") ||
       rawType.includes("Буцаан олголт") ||
       typeUpper.includes("PAYOUT_REJECTED") ||
       rawType.includes("Payout Refunded") ||
+      rawType.includes("Шилжүүлсэн орлогыг буцаасан") ||
       rawType.includes("Төлбөр буцаагдсан")
     ) {
       return "refund";
@@ -456,6 +497,7 @@ function Page() {
 
     if (
       typeUpper.includes("PAYOUT") ||
+      rawType.includes("Орлого авах хүсэлт") ||
       rawType.includes("Төлбөрийн хүсэлт") ||
       Boolean(item.payoutId)
     ) {
@@ -467,6 +509,7 @@ function Page() {
       typeUpper.includes("ADJUSTMENT") ||
       typeUpper.includes("FEE") ||
       rawType.includes("суутгал") ||
+      rawType.includes("Залруулга") ||
       rawType.includes("Зохицуулалт")
     ) {
       return "fee";
@@ -501,11 +544,15 @@ function Page() {
 
   const statusOf = (item) => {
     const type = String(item?.type || "").toLowerCase();
-    const isPayoutRequest = type.includes("payout request") || type.includes("төлбөрийн хүсэлт");
+    const isPayoutRequest =
+      type.includes("payout request") ||
+      type.includes("орлого авах хүсэлт") ||
+      type.includes("төлбөрийн хүсэлт");
     const isPayoutRefund =
       type.includes("payout refund") ||
       type.includes("payout reject") ||
-      type.includes("буцаагдсан");
+      type.includes("буцаагдсан") ||
+      type.includes("шилжүүлсэн орлогыг буцаасан");
 
     if (isPayoutRefund) {
       return "refunded";

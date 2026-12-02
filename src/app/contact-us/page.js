@@ -57,7 +57,7 @@ export default function Page() {
     }
     const nameVal = formData.fullName.trim();
     if (nameVal.length < 3 || nameVal.length > 30) {
-      toast.error(language === "mn" ? "Нэр 3–30 тэмдэгттэй байх ёстой" : "Name must be 3–30 characters");
+      toast.error(language === "mn" ? "Нэр 3–30 тэмдэгт байна" : "Name must be 3–30 characters");
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -67,7 +67,7 @@ export default function Page() {
     }
     const msgVal = formData.message.trim();
     if (msgVal.length < 10 || msgVal.length > 250) {
-      toast.error(language === "mn" ? "Тайлбар 10–250 тэмдэгттэй байх ёстой" : "Description must be 10–250 characters");
+      toast.error(language === "mn" ? "Тайлбар 10–250 тэмдэгт байна" : "Description must be 10–250 characters");
       return;
     }
 

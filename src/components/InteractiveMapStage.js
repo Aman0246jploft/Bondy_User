@@ -15,6 +15,14 @@ function isValidMongoliaCoord(lat, lng) {
 
 const DEFAULT_MAP_POSTER = "/img/sidebar-logo.svg";
 
+function escapeHtmlAttr(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function MapPreviewThumb({ src, alt = "" }) {
   const resolvedSrc =
     src && typeof src === "string" && src.trim()
@@ -308,8 +316,26 @@ export default function InteractiveMapStage({
       btn.style.zIndex = isSel ? "999" : "5";
       btn.setAttribute("aria-label", item.title || "Map Location");
 
-      // Custom inner pill HTML
-      btn.innerHTML = `<span>${item.priceText || ""}</span>`;
+      // Mobile-style circular image thumbnail pin
+      const thumbSrc =
+        item.image && typeof item.image === "string" && item.image.trim()
+          ? item.image
+          : DEFAULT_MAP_POSTER;
+      const thumbImg = document.createElement("img");
+      thumbImg.src = thumbSrc;
+      thumbImg.alt = item.title || "";
+      thumbImg.loading = "lazy";
+      thumbImg.decoding = "async";
+      if (thumbSrc.includes("sidebar-logo.svg")) {
+        thumbImg.classList.add("is-fallback");
+      }
+      thumbImg.onerror = () => {
+        if (!thumbImg.src.includes("sidebar-logo.svg")) {
+          thumbImg.src = DEFAULT_MAP_POSTER;
+          thumbImg.classList.add("is-fallback");
+        }
+      };
+      btn.appendChild(thumbImg);
 
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -480,11 +506,19 @@ export default function InteractiveMapStage({
 
         dispersedItems.forEach((item) => {
           const isSel = item.id === selectedId;
+          const thumbSrc =
+            item.image && typeof item.image === "string" && item.image.trim()
+              ? item.image
+              : DEFAULT_MAP_POSTER;
+          const isFallback = thumbSrc.includes("sidebar-logo.svg");
+          const safeSrc = escapeHtmlAttr(thumbSrc);
+          const safeAlt = escapeHtmlAttr(item.title || "");
+          const safeFallback = escapeHtmlAttr(DEFAULT_MAP_POSTER);
           const icon = L.divIcon({
             className: "leaflet-bondy-div-icon",
-            html: `<button type="button" class="bd-map-pin ${isSel ? "active" : ""}" style="position:static;"><span>${item.priceText || ""}</span></button>`,
-            iconSize: [60, 30],
-            iconAnchor: [30, 30],
+            html: `<button type="button" class="bd-map-pin ${isSel ? "active" : ""}" style="position:static;"><img src="${safeSrc}" alt="${safeAlt}" class="${isFallback ? "is-fallback" : ""}" onerror="this.onerror=null;this.src='${safeFallback}';this.classList.add('is-fallback');" /></button>`,
+            iconSize: [46, 52],
+            iconAnchor: [23, 52],
           });
 
           const marker = L.marker([item.mapLat, item.mapLng], { icon }).addTo(lmap);

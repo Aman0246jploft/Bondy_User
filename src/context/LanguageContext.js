@@ -7,12 +7,12 @@ import toast from "react-hot-toast";
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState("mn");
   const isInitialSyncDone = useRef(false);
 
   useEffect(() => {
     const initializeLanguage = async () => {
-      let activeLang = "en";
+      let activeLang = "mn";
 
       // 1. Local storage fallback (instant)
       const savedLang = localStorage.getItem("app_lang") || localStorage.getItem("language");
@@ -22,8 +22,8 @@ export const LanguageProvider = ({ children }) => {
         localStorage.setItem("app_lang", savedLang);
         localStorage.setItem("language", savedLang);
       } else {
-        localStorage.setItem("app_lang", "en");
-        localStorage.setItem("language", "en");
+        localStorage.setItem("app_lang", "mn");
+        localStorage.setItem("language", "mn");
       }
 
       // 2. Sync from backend if logged in

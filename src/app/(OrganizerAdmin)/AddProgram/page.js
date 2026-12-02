@@ -63,11 +63,12 @@ function clipDigits(value, maxDigits) {
 }
 
 const REFUND_POLICY_MAP = {
-  "no refund": { en: "No Refund", mn: "Буцаан олголтгүй" },
-  "буцаан олголтгүй": { en: "No Refund", mn: "Буцаан олголтгүй" },
-  "буцаалтгүй": { en: "No Refund", mn: "Буцаан олголтгүй" },
-  "буцаалт байхгүй": { en: "No Refund", mn: "Буцаан олголтгүй" },
-  "буцаан олголт байхгүй": { en: "No Refund", mn: "Буцаан олголтгүй" },
+  "no refund": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
+  "төлбөр буцаахгүй": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
+  "буцаан олголтгүй": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
+  "буцаалтгүй": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
+  "буцаалт байхгүй": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
+  "буцаан олголт байхгүй": { en: "No Refund", mn: "Төлбөр буцаахгүй" },
   "1 day before": { en: "1 Day Before", mn: "1 хоногийн өмнө" },
   "1 хоногийн өмнө": { en: "1 Day Before", mn: "1 хоногийн өмнө" },
   "1 өдрийн өмнө": { en: "1 Day Before", mn: "1 хоногийн өмнө" },
@@ -593,7 +594,7 @@ export default function LearningEditorPage() {
       errs.courseTitle = isMn ? "Сургалтын нэрээ оруулна уу." : "Course title is required.";
     } else if (formData.courseTitle.trim().length < 3) {
       errs.courseTitle = isMn
-        ? "Талбар хамгийн багадаа 3 тэмдэгттэй байх ёстой."
+        ? "Дор хаяж 3 тэмдэгт оруулна уу."
         : "The field must contain a minimum of 3 characters.";
     }
     if (formData.shortdesc.trim().length < 20) {
@@ -603,7 +604,7 @@ export default function LearningEditorPage() {
       errs.longdesc = isMn ? "Дэлгэрэнгүй тайлбар шаардлагатай." : "Detailed description is required.";
     } else if (formData.longdesc.trim().length < 40 || formData.longdesc.trim().length > 800) {
       errs.longdesc = isMn
-        ? "Талбар хамгийн багадаа 40, хамгийн ихдээ 800 тэмдэгттэй байх ёстой."
+        ? "40–800 тэмдэгт оруулна уу."
         : "The field must contain a minimum of 40 characters and a maximum of 800 characters.";
     }
     if (formData.whatYouWillLearn.trim().length < 20) {
@@ -907,7 +908,7 @@ export default function LearningEditorPage() {
       }
     } catch (err) {
       console.error("Teaser upload error:", err);
-      flashToast(isMn ? "Видео хуулахад алдаа гарлаа" : "Failed to upload video");
+      flashToast(isMn ? "Бичлэгийг оруулж чадсангүй." : "Failed to upload video");
     } finally {
       setUploadingTeaser(false);
     }
@@ -1112,7 +1113,7 @@ export default function LearningEditorPage() {
       });
     } catch (err) {
       console.error("Failed to save draft:", err);
-      flashToast(isMn ? "Ноорог хадгалахад алдаа гарлаа" : "Failed to save draft");
+      flashToast(isMn ? "Ноорог хадгалж чадсангүй" : "Failed to save draft");
     } finally {
       setSavingDraft(false);
     }
@@ -1449,7 +1450,7 @@ export default function LearningEditorPage() {
                     <span className="lw-dropT">{t("apPosterDrop")}</span>
                     <span className="lw-dropS">{t("apPosterHint")}</span>
                     <label className="lw-gh lw-sm" style={{ position: "relative", overflow: "hidden", cursor: "pointer" }}>
-                      {uploadingPoster ? (isMn ? "Хуулж байна..." : "Uploading...") : t("apChooseImage")}
+                      {uploadingPoster ? (isMn ? "Байршуулж байна..." : "Uploading...") : t("apChooseImage")}
                       <input
                         type="file"
                         accept="image/*"
@@ -1514,7 +1515,7 @@ export default function LearningEditorPage() {
                         {t("apGalleryMax")}
                       </span>
                       <label className="lw-gh lw-sm" style={{ position: "relative", overflow: "hidden", cursor: "pointer", marginTop: "8px" }}>
-                        {uploadingGallery ? (isMn ? "Хуулж байна..." : "Uploading...") : t("apAddPhotos")}
+                        {uploadingGallery ? (isMn ? "Байршуулж байна..." : "Uploading...") : t("apAddPhotos")}
                         <input
                           type="file"
                           accept="image/*"
@@ -1542,7 +1543,7 @@ export default function LearningEditorPage() {
                       />
                       <div style={{ display: "flex", gap: "8px", padding: "8px 12px", background: "var(--bd-ink-800)", alignItems: "center", justifyContent: "space-between" }}>
                         <label className="lw-gh lw-sm" style={{ position: "relative", overflow: "hidden", cursor: "pointer" }}>
-                          {uploadingTeaser ? (isMn ? "Хуулж байна..." : "Uploading...") : (isMn ? "Видео солих" : "Replace Video")}
+                          {uploadingTeaser ? (isMn ? "Байршуулж байна..." : "Uploading...") : (isMn ? "Видео солих" : "Replace Video")}
                           <input
                             type="file"
                             accept="video/*"
@@ -1557,7 +1558,7 @@ export default function LearningEditorPage() {
                           style={{ color: "#FF5A5A" }}
                           onClick={handleRemoveTeaser}
                         >
-                          {isMn ? "Устгах" : "Remove"}
+                          {isMn ? "Хасах" : "Remove"}
                         </button>
                       </div>
                     </div>
@@ -1568,7 +1569,7 @@ export default function LearningEditorPage() {
                         {t("apTeaserHint")}
                       </span>
                       <label className="lw-gh lw-sm" style={{ position: "relative", overflow: "hidden", cursor: "pointer", marginTop: "8px" }}>
-                        {uploadingTeaser ? (isMn ? "Хуулж байна..." : "Uploading...") : t("apAddVideo")}
+                        {uploadingTeaser ? (isMn ? "Байршуулж байна..." : "Uploading...") : t("apAddVideo")}
                         <input
                           type="file"
                           accept="video/*"
@@ -2196,7 +2197,7 @@ export default function LearningEditorPage() {
             >
               {publishing && <span className="lw-sp" />}
               {publishing
-                ? isMn ? "Илгээж байна..." : "Publishing..."
+                ? isMn ? "Нийтэлж байна..." : "Publishing..."
                 : mode === "published" ? t("apUpdate") : t("apSubmitReview")}
             </button>
           )}
@@ -2347,7 +2348,7 @@ export default function LearningEditorPage() {
                 className="lw-gh lw-sm"
                 onClick={() => setShowCohortModal(false)}
               >
-                {isMn ? "Болих" : "Cancel"}
+                {isMn ? "Цуцлах" : "Cancel"}
               </button>
               <button
                 type="button"
@@ -2390,7 +2391,7 @@ export default function LearningEditorPage() {
                   router.push("/CoursesManagement");
                 }}
               >
-                {isMn ? "Хаях" : "Discard"}
+                {isMn ? "Хадгалахгүй орхих" : "Discard"}
               </button>
               <button
                 type="button"
@@ -2576,7 +2577,7 @@ export default function LearningEditorPage() {
                   cursor: "pointer",
                 }}
               >
-                {isMn ? "Буцах" : "Back to Courses"}
+                {isMn ? "Сургалтын жагсаалт руу буцах" : "Back to Courses"}
               </button>
               {courseId && (
                 <button

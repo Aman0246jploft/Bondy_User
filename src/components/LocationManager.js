@@ -89,7 +89,8 @@ export default function LocationManager() {
                 );
         };
 
-        handleLocationUpdate();
+        const timer = setTimeout(handleLocationUpdate, 1500);
+        return () => clearTimeout(timer);
     }, []);
 
     useEffect(() => {

@@ -19,8 +19,8 @@ export default function LanguageSelector({ className = "", style = {} }) {
     }
   };
 
-  const isMn = language === "mn";
-  const isEn = language === "en" || !language;
+  const isMn = language === "mn" || !language;
+  const isEn = language === "en";
 
   return (
     <div

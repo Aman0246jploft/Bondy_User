@@ -425,7 +425,7 @@ export default function TicketDetailView({ showCustomerNav = false, data = null,
             }
           }}
         >
-          {savingQr ? (language === "mn" ? "Бэлтгэж байна..." : "Saving...") : t("tdSaveQr")}
+          {savingQr ? (language === "mn" ? "Хадгалж байна..." : "Saving...") : t("tdSaveQr")}
         </button>
       )}
 

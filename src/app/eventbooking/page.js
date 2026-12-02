@@ -584,7 +584,7 @@ function CheckoutContent() {
       // Initiate booking transaction
       const initRes = await bookingApi.initiateBooking(payload);
       if (!initRes?.status) {
-        toast.error(initRes?.message || (language === "mn" ? "Захиалга үүсгэхэд алдаа гарлаа" : "Failed to initiate booking"));
+        toast.error(initRes?.message || (language === "mn" ? "Захиалга эхлүүлэх үед алдаа гарлаа" : "Failed to initiate booking"));
         setPayLoading(false);
         return;
       }
@@ -1614,7 +1614,7 @@ function CheckoutContent() {
               ) : canProceed ? (
                 t("ckPayAmount", { amount: priceBreakdown.totalAmount.toLocaleString() })
               ) : (
-                language === "mn" ? "Тасалбар сонгоно уу" : "Select Tickets"
+                language === "mn" ? "Тасалбар сонгох" : "Select Tickets"
               )}
             </button>
 

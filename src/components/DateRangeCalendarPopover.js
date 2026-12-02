@@ -159,7 +159,7 @@ export default function DateRangeCalendarPopover({
     ? dateB && !isSameDay(dateA, dateB)
       ? `${formatDateStr(dateA)} – ${formatDateStr(dateB)}`
       : formatDateStr(dateA)
-    : (language === "mn" ? "Огноо сонгоно уу" : "Choose a date");
+    : (language === "mn" ? "Огноо сонгох" : "Choose a date");
 
   const handleApply = (e) => {
     e.stopPropagation();
@@ -249,7 +249,7 @@ export default function DateRangeCalendarPopover({
               height: "28px",
             }}
           >
-            {language === "mn" ? "Болих" : "Cancel"}
+            {language === "mn" ? "Цуцлах" : "Cancel"}
           </button>
         </div>
 

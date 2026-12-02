@@ -147,7 +147,7 @@ export default function OrganizerSidebar({ mobileOpen = false, onCloseMobile }) 
     },
     {
       id: "events",
-      label: isMn ? "Эвент" : "Event",
+      label: isMn ? "Арга хэмжээ" : "Event",
       glyph: "ticket",
       href: "/EventsManagement",
       active:
@@ -196,14 +196,14 @@ export default function OrganizerSidebar({ mobileOpen = false, onCloseMobile }) 
     },
     {
       id: "payouts",
-      label: isMn ? "Орлого ба татан авалт" : "Earnings & payouts",
+      label: isMn ? "Орлого ба шилжүүлэг" : "Earnings & payouts",
       glyph: "wallet",
       href: "/Earnings",
       active: pathname.startsWith("/Earnings"),
     },
     {
       id: "analytics",
-      label: isMn ? "Аналитик" : "Analytics",
+      label: isMn ? "Статистик" : "Analytics",
       glyph: "analytics",
       href: "/Analytics",
       active: pathname.startsWith("/Analytics") || pathname.startsWith("/Analytic"),

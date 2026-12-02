@@ -234,7 +234,7 @@ export default function SingleDateCalendarPopover({
 
   const footerSummary = selectedDate
     ? formatDDMMYYYY(selectedDate)
-    : (language === "mn" ? "Огноо сонгоно уу" : "Choose a date");
+    : (language === "mn" ? "Огноо сонгох" : "Choose a date");
 
   const canGoNextMonth =
     !maxDate || new Date(year, month + 1, 1) <= new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
@@ -314,7 +314,7 @@ export default function SingleDateCalendarPopover({
               transition: "color 150ms ease",
             }}
           >
-            {language === "mn" ? "Болих" : "Cancel"}
+            {language === "mn" ? "Цуцлах" : "Cancel"}
           </button>
         </div>
 
@@ -546,7 +546,7 @@ export default function SingleDateCalendarPopover({
                   textDecoration: "underline",
                 }}
               >
-                {language === "mn" ? "Цэвэрлэх" : "Clear"}
+                {language === "mn" ? "Арилгах" : "Clear"}
               </button>
             )}
           </div>

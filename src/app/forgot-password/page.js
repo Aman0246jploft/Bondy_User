@@ -294,7 +294,7 @@ function ForgotPasswordContent() {
       setErrPw(
         t("pwRuleHint") ||
           (isMn
-            ? "Хамгийн багадаа 8 тэмдэгт, нэг тоо орсон байх."
+            ? "8-аас доошгүй тэмдэгттэй, дор хаяж нэг тоо орсон байна."
             : "At least 8 characters, must include at least one number.")
       );
       hasError = true;
@@ -534,7 +534,7 @@ function ForgotPasswordContent() {
                 className="lg-ghost"
                 onClick={() => router.push("/login")}
               >
-                {t("forgotBackToLogin") || (isMn ? "Нэвтрэх хуудас руу" : "Back to log in")}
+                {t("forgotBackToLogin") || (isMn ? "Нэвтрэх хуудас руу буцах" : "Back to log in")}
               </button>
             </form>
           )}
@@ -587,7 +587,7 @@ function ForgotPasswordContent() {
                     className="lg-link"
                     style={{ textDecoration: "underline" }}
                   >
-                    {t("otpResend") || (isMn ? "Кодыг дахин илгээх" : "Resend code")}
+                    {t("otpResend") || (isMn ? "Код дахин илгээх" : "Resend code")}
                   </button>
                 )}
               </div>
@@ -656,7 +656,7 @@ function ForgotPasswordContent() {
                   <input
                     type={eye2 ? "text" : "password"}
                     className="lg-in"
-                    placeholder={t("confirmNewPwPlaceholder") || (isMn ? "Шинэ нууц үг баталгаажуулах" : "Confirm new password")}
+                    placeholder={t("confirmNewPwPlaceholder") || (isMn ? "Шинэ нууц үгээ давтах" : "Confirm new password")}
                     value={pw2}
                     onChange={(e) => {
                       setPw2(e.target.value);
@@ -717,7 +717,7 @@ function ForgotPasswordContent() {
               >
                 {t("pwRuleHint") ||
                   (isMn
-                    ? "Хамгийн багадаа 8 тэмдэгт, нэг тоо орсон байх."
+                    ? "8-аас доошгүй тэмдэгттэй, дор хаяж нэг тоо орсон байна."
                     : "At least 8 characters, must include at least one number.")}
               </p>
 

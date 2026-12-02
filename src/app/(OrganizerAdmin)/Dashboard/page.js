@@ -21,9 +21,9 @@ function formatMoney(amount, isMn = false) {
 const MONTH_KEYS = ["monthJan", "monthFeb", "monthMar", "monthApr", "monthMay", "monthJun", "monthJul", "monthAug", "monthSep", "monthOct", "monthNov", "monthDec"];
 
 function formatDateBilingual(dateStr, timeStr, isMn, t) {
-  if (!dateStr) return isMn ? "Тун удахгүй" : "Coming soon";
+  if (!dateStr) return isMn ? "Удахгүй" : "Coming soon";
   const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return isMn ? "Тун удахгүй" : "Coming soon";
+  if (isNaN(d.getTime())) return isMn ? "Удахгүй" : "Coming soon";
 
   const monthText = `${t(MONTH_KEYS[d.getMonth()])} ${d.getDate()}`;
   const timeText = timeStr ? ` · ${String(timeStr).slice(0, 5)}` : "";
@@ -461,7 +461,7 @@ export default function OrganizerDashboardPage() {
       week: isMn ? "Сүүлийн 7 хоног" : "Last 7 days",
       prev: isMn ? "Өнгөрсөн сар" : "Last month",
       m6: isMn ? "Сүүлийн 6 сар" : "Last 6 months",
-      y1: isMn ? "Сүүлийн 1 жил" : "Last year",
+      y1: isMn ? "Өнгөрсөн жил" : "Last year",
       custom: customDates.label || (isMn ? "Огноо сонгох" : "Choose date"),
       month: isMn ? "Энэ сар" : "This month",
     };
@@ -668,7 +668,7 @@ export default function OrganizerDashboardPage() {
                 <line x1="8" y1="2" x2="8" y2="6" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              <span>{isMn ? "Эвент" : "Event"}</span>
+              <span>{isMn ? "Арга хэмжээ" : "Event"}</span>
             </button>
             <button
               type="button"
@@ -696,7 +696,7 @@ export default function OrganizerDashboardPage() {
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
-          <span>{isMn ? "Эвент үүсгэх" : "Create Event"}</span>
+          <span>{isMn ? "Арга хэмжээ үүсгэх" : "Create Event"}</span>
         </button>
         <button
           type="button"
@@ -768,7 +768,7 @@ export default function OrganizerDashboardPage() {
               { id: "week", label: isMn ? "Сүүлийн 7 хоног" : "Last 7 days" },
               { id: "prev", label: isMn ? "Өнгөрсөн сар" : "Last month" },
               { id: "m6", label: isMn ? "Сүүлийн 6 сар" : "Last 6 months" },
-              { id: "y1", label: isMn ? "Сүүлийн 1 жил" : "Last year" },
+              { id: "y1", label: isMn ? "Өнгөрсөн жил" : "Last year" },
               { id: "custom", label: isMn ? "Огноо сонгох" : "Choose date" },
             ].map((r) => (
               <button
@@ -1125,7 +1125,7 @@ export default function OrganizerDashboardPage() {
             }}
           >
             <span>
-              {activeEventsCount} {isMn ? "эвент" : "event"} · {activeCoursesCount} {isMn ? "сургалт" : "course"}
+              {activeEventsCount} {isMn ? "арга хэмжээ" : "event"} · {activeCoursesCount} {isMn ? "сургалт" : "course"}
             </span>
             <span className="og-kpiSep"> · </span>
             <span>
@@ -1346,7 +1346,7 @@ export default function OrganizerDashboardPage() {
 
       {/* ─── Published Courses Section (Нийтэлсэн сургалтууд) ─────────────── */}
       <div className="og-sec-head">
-        <h2>{isMn ? "Нийтэлсэн сургалтууд" : "Published courses"}</h2>
+        <h2>{isMn ? "Нийтлэгдсэн сургалтууд" : "Published courses"}</h2>
         <button
           type="button"
           onClick={() => router.push("/CoursesManagement")}
@@ -1703,7 +1703,7 @@ export default function OrganizerDashboardPage() {
             <div className="bd-scroll" style={{ flex: 1, minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px", padding: "14px" }}>
               {/* Event Section */}
               <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--bd-gray-600)" }}>
-                {isMn ? "Эвент" : "Events"}
+                {isMn ? "Арга хэмжээнүүд" : "Events"}
               </span>
               {events.length > 0 ? (
                 events.map((ev) => {
@@ -1902,7 +1902,7 @@ export default function OrganizerDashboardPage() {
               )}
 
               <span className="bondy-booking-kv">
-                <span>{selectedBookingDetail.type === "course" ? (isMn ? "Сургалт" : "Course") : (isMn ? "Эвент" : "Event")}</span>
+                <span>{selectedBookingDetail.type === "course" ? (isMn ? "Сургалт" : "Course") : (isMn ? "Арга хэмжээ" : "Event")}</span>
                 <span>{selectedBookingDetail.item}</span>
               </span>
 
@@ -1913,7 +1913,7 @@ export default function OrganizerDashboardPage() {
 
               {selectedBookingDetail.qty && (
                 <span className="bondy-booking-kv">
-                  <span>{isMn ? "Тоо хэмжээ" : "Quantity"}</span>
+                  <span>{isMn ? "Тоо ширхэг" : "Quantity"}</span>
                   <span>{selectedBookingDetail.qty}</span>
                 </span>
               )}
@@ -1959,7 +1959,7 @@ export default function OrganizerDashboardPage() {
                   router.push(`/MyTicketsOrganiser?ref=${encodeURIComponent(selectedBookingDetail.ref)}`);
                 }}
               >
-                {isMn ? "Профайл үзэх" : "View profile"}
+                {isMn ? "Профайл харах" : "View profile"}
               </button>
             </div>
           </div>
