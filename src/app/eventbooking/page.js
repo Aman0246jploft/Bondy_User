@@ -280,6 +280,34 @@ function CheckoutContent() {
   }, [bookingItem, language]);
 
   // Calculate pricing breakdown via API
+  const applyLocalPriceFallback = useCallback(() => {
+    if (bookingType === "EVENT") {
+      const activeTickets = Object.entries(selectedTickets)
+        .filter(([_, q]) => q > 0)
+        .map(([ticketId, q]) => ({ ticketId, qty: q }));
+      const subtotal = activeTickets.reduce((sum, item) => {
+        const tk = bookingItem?.tickets?.find((t) => (t._id || t.id) === item.ticketId || String(t._id || t.id) === String(item.ticketId));
+        return sum + (Number(tk?.price) || 0) * item.qty;
+      }, 0);
+      setPriceBreakdown((prev) => ({
+        ...prev,
+        basePrice: subtotal,
+        totalAmount: subtotal,
+      }));
+    } else if (bookingType === "COURSE") {
+      const unitPrice = Number(bookingItem?.price || bookingItem?.pricingType?.price || 0);
+      const count = bookingItem?.enrollmentType === "Ongoing" && selectedPassType === "single"
+        ? Math.max(1, Object.keys(selectedSlots).length)
+        : 1;
+      const subtotal = unitPrice * count;
+      setPriceBreakdown((prev) => ({
+        ...prev,
+        basePrice: subtotal,
+        totalAmount: subtotal,
+      }));
+    }
+  }, [bookingItem, bookingType, selectedTickets, selectedPassType, selectedSlots]);
+
   const calculatePricing = useCallback(async () => {
     if (!bookingItem) return;
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -321,6 +349,8 @@ function CheckoutContent() {
             promoMessage: res.data.breakdown.promoMessage || null,
             appliedTaxes: res.data.appliedTaxes || [],
           });
+        } else {
+          applyLocalPriceFallback();
         }
       } else if (bookingType === "COURSE") {
         let payload;
@@ -379,27 +409,16 @@ function CheckoutContent() {
             promoMessage: res.data.breakdown.promoMessage || null,
             appliedTaxes: res.data.appliedTaxes || [],
           });
+        } else {
+          applyLocalPriceFallback();
         }
       }
     } catch (err) {
       console.error("Calculate booking error:", err);
       // Local fallback calculation so prices don't show 0/free on preview error
-      if (bookingType === "EVENT") {
-        const activeTickets = Object.entries(selectedTickets)
-          .filter(([_, q]) => q > 0)
-          .map(([ticketId, q]) => ({ ticketId, qty: q }));
-        const subtotal = activeTickets.reduce((sum, item) => {
-          const tk = bookingItem?.tickets?.find((t) => (t._id || t.id) === item.ticketId || String(t._id || t.id) === String(item.ticketId));
-          return sum + (Number(tk?.price) || 0) * item.qty;
-        }, 0);
-        setPriceBreakdown((prev) => ({
-          ...prev,
-          basePrice: subtotal,
-          totalAmount: subtotal,
-        }));
-      }
+      applyLocalPriceFallback();
     }
-  }, [bookingItem, bookingType, selectedTickets, appliedPromoCode, qty, selectedBatchId, selectedPassType, selectedSlots]);
+  }, [bookingItem, bookingType, selectedTickets, appliedPromoCode, qty, selectedBatchId, selectedPassType, selectedSlots, applyLocalPriceFallback]);
 
   useEffect(() => {
     calculatePricing();
@@ -584,7 +603,9 @@ function CheckoutContent() {
       // Initiate booking transaction
       const initRes = await bookingApi.initiateBooking(payload);
       if (!initRes?.status) {
-        toast.error(initRes?.message || (language === "mn" ? "Захиалга эхлүүлэх үед алдаа гарлаа" : "Failed to initiate booking"));
+        if (!initRes?.message) {
+          toast.error(language === "mn" ? "Захиалга эхлүүлэх үед алдаа гарлаа" : "Failed to initiate booking", { id: "auth-status-toast" });
+        }
         setPayLoading(false);
         return;
       }
@@ -631,7 +652,9 @@ function CheckoutContent() {
       }
     } catch (err) {
       console.error("Checkout submission failed:", err);
-      toast.error(err?.response?.data?.message || (language === "mn" ? "Алдаа гарлаа. Дахин оролдоно уу." : "An error occurred. Please try again."));
+      if (!err?.response?.data?.message) {
+        toast.error(language === "mn" ? "Алдаа гарлаа. Дахин оролдоно уу." : "An error occurred. Please try again.", { id: "auth-status-toast" });
+      }
     } finally {
       setPayLoading(false);
     }
