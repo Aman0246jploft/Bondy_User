@@ -296,6 +296,7 @@ export default function OrganizerDashboardPage() {
 
           orders.push({
             id: tx._id || `tx-${idx}`,
+            userId: tx.customerId ? String(tx.customerId) : (tx.userId?._id ? String(tx.userId._id) : (tx.userId ? String(tx.userId) : "")),
             ref: tx.bookingId || `BND-${(tx._id || "").slice(-6).toUpperCase() || 2000 + idx}`,
             name: tx.customerName && tx.customerName.trim() ? tx.customerName : (isMn ? "Хэрэглэгч" : "Customer"),
             email: tx.customerEmail || "",
@@ -333,6 +334,9 @@ export default function OrganizerDashboardPage() {
 
             orders.push({
               id: item._id || item.bookingId || `ord-${idx}`,
+              userId: item.transactionId?.userId?._id
+                ? String(item.transactionId.userId._id)
+                : (item.transactionId?.userId ? String(item.transactionId.userId) : (item.customerId ? String(item.customerId) : "")),
               ref: item.bookingId || `BND-${(item._id || "").slice(-6).toUpperCase() || 1000 + idx}`,
               name: item.userName || (isMn ? "Хэрэглэгч" : "Customer"),
               email: item.userEmail || "",
@@ -1945,8 +1949,14 @@ export default function OrganizerDashboardPage() {
                 type="button"
                 className="bondy-booking-cta primary"
                 onClick={() => {
+                  const uid = selectedBookingDetail?.userId;
+                  const ref = selectedBookingDetail?.ref;
                   setSelectedBookingDetail(null);
-                  router.push(`/Message?thread=${encodeURIComponent(selectedBookingDetail.ref)}`);
+                  if (uid) {
+                    router.push(`/Message?userId=${encodeURIComponent(uid)}`);
+                  } else {
+                    router.push(`/Message?thread=${encodeURIComponent(ref || "")}`);
+                  }
                 }}
               >
                 {isMn ? "Зурвас бичих" : "Send message"}
@@ -1955,8 +1965,14 @@ export default function OrganizerDashboardPage() {
                 type="button"
                 className="bondy-booking-cta out"
                 onClick={() => {
+                  const uid = selectedBookingDetail?.userId;
+                  const ref = selectedBookingDetail?.ref;
                   setSelectedBookingDetail(null);
-                  router.push(`/MyTicketsOrganiser?ref=${encodeURIComponent(selectedBookingDetail.ref)}`);
+                  if (uid) {
+                    router.push(`/profile?id=${encodeURIComponent(uid)}`);
+                  } else {
+                    router.push(`/MyTicketsOrganiser?ref=${encodeURIComponent(ref || "")}`);
+                  }
                 }}
               >
                 {isMn ? "Профайл харах" : "View profile"}
