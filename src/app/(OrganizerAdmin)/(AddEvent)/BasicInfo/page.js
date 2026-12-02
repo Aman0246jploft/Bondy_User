@@ -1244,20 +1244,20 @@ function EventEditorContent() {
     if (s === 1) {
       if (!title.trim()) {
         errs.title = isMn ? "Эвентийн нэрээ бичнэ үү." : "Event title is required.";
-      } else if (title.trim().length < 3) {
+      } else if (title.trim().length < 3 || title.length > 80) {
         errs.title = isMn
-          ? "Дор хаяж 3 тэмдэгт оруулна уу."
-          : "The field must contain a minimum of 3 characters.";
+          ? "3–80 тэмдэгт оруулна уу."
+          : "Event title must be 3 to 80 characters.";
       }
-      if (!shortDesc.trim() || shortDesc.length < 10) {
-        errs.short = isMn ? "Хамгийн багадаа 10 тэмдэгт бичнэ үү." : "At least 10 characters required.";
+      if (!shortDesc.trim() || shortDesc.length < 10 || shortDesc.length > 200) {
+        errs.short = isMn ? "10–200 тэмдэгт бичнэ үү." : "Short introduction must be 10 to 200 characters.";
       }
       if (!longDesc.trim()) {
         errs.long = isMn ? "Дэлгэрэнгүй тайлбараа бичнэ үү." : "Detailed description is required";
-      } else if (longDesc.trim().length < 40 || longDesc.trim().length > 800) {
+      } else if (longDesc.trim().length < 40 || longDesc.length > 2000) {
         errs.long = isMn
-          ? "40–800 тэмдэгт оруулна уу."
-          : "The field must contain a minimum of 40 characters and a maximum of 800 characters.";
+          ? "40–2000 тэмдэгт оруулна уу."
+          : "The field must contain a minimum of 40 characters and a maximum of 2000 characters.";
       }
       if (!categoryId) errs.category = isMn ? "Ангиллаа сонгоно уу." : "Category is required.";
       if (!poster) errs.poster = isMn ? "Постер зургаа оруулна уу." : "Poster image is required.";
@@ -1507,17 +1507,17 @@ function EventEditorContent() {
       }));
       return;
     }
-    if (longDesc.trim().length > 0 && (longDesc.trim().length < 40 || longDesc.trim().length > 800)) {
+    if (longDesc.trim().length > 0 && (longDesc.trim().length < 40 || longDesc.length > 2000)) {
       flashToast(
         isMn
-          ? "40–800 тэмдэгт оруулна уу."
-          : "The field must contain a minimum of 40 characters and a maximum of 800 characters."
+          ? "40–2000 тэмдэгт оруулна уу."
+          : "The field must contain a minimum of 40 characters and a maximum of 2000 characters."
       );
       setErrors((prev) => ({
         ...prev,
         long: isMn
-          ? "40–800 тэмдэгт оруулна уу."
-          : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
+          ? "40–2000 тэмдэгт оруулна уу."
+          : "The field must contain a minimum of 40 characters and a maximum of 2000 characters.",
       }));
       return;
     }
@@ -2056,16 +2056,16 @@ function EventEditorContent() {
                   className="ew-ta"
                   value={shortDesc}
                   onChange={(e) => {
-                    setShortDesc(e.target.value.slice(0, 160));
+                    setShortDesc(e.target.value.slice(0, 200));
                     if (errors.short) setErrors((prev) => ({ ...prev, short: "" }));
                   }}
-                  maxLength={160}
+                  maxLength={200}
                   aria-invalid={Boolean(errors.short)}
                   placeholder={isMn ? "Эвентээ товчхон танилцуулна уу" : "Brief summary of your event"}
                 />
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "4px" }}>
                   {errors.short ? <span className="ew-er" style={{ margin: 0, fontSize: "12px", lineHeight: 1.35 }}>{errors.short}</span> : <span />}
-                  <span className="ew-count" style={{ margin: 0, marginLeft: "auto", fontSize: "11px", whiteSpace: "nowrap" }}>{shortDesc.length} / 160</span>
+                  <span className="ew-count" style={{ margin: 0, marginLeft: "auto", fontSize: "11px", whiteSpace: "nowrap" }}>{shortDesc.length} / 200</span>
                 </div>
               </label>
 
@@ -2075,21 +2075,21 @@ function EventEditorContent() {
                   <span className="ew-lb" style={{ margin: 0 }}>
                     {isMn ? "Дэлгэрэнгүй мэдээлэл" : "Detailed Description"} <i>*</i>
                   </span>
-                  <span style={{ fontSize: "11px", color: "var(--bd-gray-600)" }}>{longDesc.length} / 800</span>
+                  <span style={{ fontSize: "11px", color: "var(--bd-gray-600)" }}>{longDesc.length} / 2000</span>
                 </div>
                 <textarea
                   className="ew-ta"
                   style={{ minHeight: "140px" }}
                   value={longDesc}
                   onChange={(e) => {
-                    const val = e.target.value.slice(0, 800);
+                    const val = e.target.value.slice(0, 2000);
                     setLongDesc(val);
-                    if (val.trim().length > 0 && (val.trim().length < 40 || val.trim().length > 800)) {
+                    if (val.trim().length > 0 && (val.trim().length < 40 || val.length > 2000)) {
                       setErrors((prev) => ({
                         ...prev,
                         long: isMn
-                          ? "40–800 тэмдэгт оруулна уу."
-                          : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
+                          ? "40–2000 тэмдэгт оруулна уу."
+                          : "The field must contain a minimum of 40 characters and a maximum of 2000 characters.",
                       }));
                     } else if (errors.long) {
                       setErrors((prev) => ({ ...prev, long: "" }));
@@ -2101,16 +2101,16 @@ function EventEditorContent() {
                         ...prev,
                         long: isMn ? "Дэлгэрэнгүй тайлбараа бичнэ үү." : "Detailed description is required",
                       }));
-                    } else if (longDesc.trim().length < 40 || longDesc.trim().length > 800) {
+                    } else if (longDesc.trim().length < 40 || longDesc.length > 2000) {
                       setErrors((prev) => ({
                         ...prev,
                         long: isMn
-                          ? "40–800 тэмдэгт оруулна уу."
-                          : "The field must contain a minimum of 40 characters and a maximum of 800 characters.",
+                          ? "40–2000 тэмдэгт оруулна уу."
+                          : "The field must contain a minimum of 40 characters and a maximum of 2000 characters.",
                       }));
                     }
                   }}
-                  maxLength={800}
+                  maxLength={2000}
                   aria-invalid={Boolean(errors.long)}
                   placeholder={isMn ? "Эвентийн дэлгэрэнгүй мэдээлэл, үйл ажиллагааг тайлбарлана уу" : "Full program details and schedule"}
                 />

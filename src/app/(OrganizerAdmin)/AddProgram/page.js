@@ -592,20 +592,20 @@ export default function LearningEditorPage() {
     // Step 1 Validation
     if (!formData.courseTitle.trim()) {
       errs.courseTitle = isMn ? "Сургалтын нэрээ оруулна уу." : "Course title is required.";
-    } else if (formData.courseTitle.trim().length < 3) {
+    } else if (formData.courseTitle.trim().length < 3 || formData.courseTitle.length > 80) {
       errs.courseTitle = isMn
-        ? "Дор хаяж 3 тэмдэгт оруулна уу."
-        : "The field must contain a minimum of 3 characters.";
+        ? "3–80 тэмдэгт оруулна уу."
+        : "Course title must be 3 to 80 characters.";
     }
-    if (formData.shortdesc.trim().length < 20) {
-      errs.shortdesc = isMn ? "Хамгийн багадаа 20 тэмдэгт бичнэ үү." : "Short description must be at least 20 characters.";
+    if (formData.shortdesc.trim().length < 20 || formData.shortdesc.length > 200) {
+      errs.shortdesc = isMn ? "20–200 тэмдэгт бичнэ үү." : "Short description must be 20 to 200 characters.";
     }
     if (!formData.longdesc.trim()) {
       errs.longdesc = isMn ? "Дэлгэрэнгүй тайлбар шаардлагатай." : "Detailed description is required.";
-    } else if (formData.longdesc.trim().length < 40 || formData.longdesc.trim().length > 800) {
+    } else if (formData.longdesc.trim().length < 40 || formData.longdesc.length > 2000) {
       errs.longdesc = isMn
-        ? "40–800 тэмдэгт оруулна уу."
-        : "The field must contain a minimum of 40 characters and a maximum of 800 characters.";
+        ? "40–2000 тэмдэгт оруулна уу."
+        : "The field must contain a minimum of 40 characters and a maximum of 2000 characters.";
     }
     if (formData.whatYouWillLearn.trim().length < 20) {
       errs.whatYouWillLearn = isMn ? "Суралцах үр дүнгээ бичнэ үү (дор хаяж 20 тэмдэгт)." : "Learning outcomes required (min 20 chars).";
@@ -1330,16 +1330,16 @@ export default function LearningEditorPage() {
                 </span>
                 <textarea
                   className="lw-ta"
-                  maxLength={150}
+                  maxLength={200}
                   aria-invalid={Boolean(touched[1] && errors.shortdesc)}
                   placeholder={t("apShortPh")}
                   value={formData.shortdesc}
                   onChange={(e) => {
-                    setFormData((prev) => ({ ...prev, shortdesc: e.target.value }));
+                    setFormData((prev) => ({ ...prev, shortdesc: e.target.value.slice(0, 200) }));
                     setDirty(true);
                   }}
                 />
-                <span className="lw-count">{formData.shortdesc.length} / 150</span>
+                <span className="lw-count">{formData.shortdesc.length} / 200</span>
                 {touched[1] && errors.shortdesc && <span className="lw-er">{errors.shortdesc}</span>}
               </label>
 
@@ -1350,16 +1350,16 @@ export default function LearningEditorPage() {
                 <textarea
                   className="lw-ta"
                   style={{ minHeight: "230px" }}
-                  maxLength={800}
+                  maxLength={2000}
                   aria-invalid={Boolean(touched[1] && errors.longdesc)}
                   placeholder={t("apLongPh")}
                   value={formData.longdesc}
                   onChange={(e) => {
-                    setFormData((prev) => ({ ...prev, longdesc: e.target.value }));
+                    setFormData((prev) => ({ ...prev, longdesc: e.target.value.slice(0, 2000) }));
                     setDirty(true);
                   }}
                 />
-                <span className="lw-count">{formData.longdesc.length} / 800</span>
+                <span className="lw-count">{formData.longdesc.length} / 2000</span>
                 {touched[1] && errors.longdesc && <span className="lw-er">{errors.longdesc}</span>}
               </label>
             </section>
@@ -2144,14 +2144,18 @@ export default function LearningEditorPage() {
                         <span>{t("apAddress")}</span>
                         <span>{formData.venueAddress?.address || "—"}</span>
                       </span>
-                      {formData.venueAddress?.address && (
+                      {(formData.venueAddress?.address || (formData.venueAddress?.latitude && formData.venueAddress?.longitude)) && (
                         <a
                           className="lw-mlink"
                           target="_blank"
                           rel="noopener noreferrer"
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                            formData.venueAddress.address
-                          )}`}
+                          href={
+                            formData.venueAddress?.latitude && formData.venueAddress?.longitude
+                              ? `https://www.google.com/maps?q=${formData.venueAddress.latitude},${formData.venueAddress.longitude}`
+                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                  [formData.venueName, formData.venueAddress?.address].filter(Boolean).join(", ")
+                                )}`
+                          }
                         >
                           {t("apMapLink")}
                         </a>

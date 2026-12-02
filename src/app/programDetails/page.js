@@ -892,8 +892,8 @@ function ProgramDetailsContent() {
     venueAddress?.state,
   ].filter(Boolean).join(", ") || (language === "en" ? "Ulaanbaatar, Mongolia" : "Улаанбаатар, Монгол");
 
-  const googleMapsUrl = (venueAddress?.latitude && venueAddress?.longitude)
-    ? `https://www.google.com/maps/search/?api=1&query=${venueAddress.latitude},${venueAddress.longitude}`
+  const googleMapsUrl = courseCoords
+    ? `https://www.google.com/maps?q=${courseCoords.latitude},${courseCoords.longitude}`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullVenue)}`;
 
 

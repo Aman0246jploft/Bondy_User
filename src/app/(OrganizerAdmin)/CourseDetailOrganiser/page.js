@@ -385,9 +385,9 @@ function CourseDetailsContent() {
   if (!course) {
     return (
       <div className="text-center py-5">
-        <h4 className="text-white mb-3">Course not found</h4>
+        <h4 className="text-white mb-3">{isMn ? "Сургалт олдсонгүй" : "Course not found"}</h4>
         <Link href="/CoursesManagement" className="custom-btn">
-          ← Back to Courses
+          ← {isMn ? "Сургалтууд руу буцах" : "Back to Courses"}
         </Link>
       </div>
     );

@@ -2472,7 +2472,7 @@ export const en = {
     "verifiedDuringRegistration": "Verified during registration",
     "verifiedOn": "Verified on",
     "verifiedOnDate": "Verified on: {date}",
-    "verifiedOrganizer": "Батлагдсан зохион байгуулагч",
+    "verifiedOrganizer": "Verified Organizer",
     "verifiedProfile": "Verified Profile",
     "verify": "Verify",
     "verifyAndCheckin": "Verify & Check-in",
