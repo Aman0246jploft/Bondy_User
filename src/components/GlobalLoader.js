@@ -50,30 +50,6 @@ export default function GlobalLoader({ fullScreen = true, message = "" }) {
             filter: "drop-shadow(0 0 16px rgba(35, 173, 164, 0.45))",
           }}
         />
-        <div
-          style={{
-            marginTop: 18,
-            width: 100,
-            height: 2,
-            background: "rgba(255, 255, 255, 0.08)",
-            borderRadius: 999,
-            overflow: "hidden",
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "45%",
-              height: "100%",
-              background: "linear-gradient(90deg, #14b8a6, #2ad1c6)",
-              borderRadius: 999,
-              animation: "bondyLoaderBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite",
-            }}
-          />
-        </div>
 
         {message && (
           <p

@@ -196,8 +196,12 @@ export default function TicketDetailView({ showCustomerNav = false, data = null,
   );
   const rawQr = current?.qrCodeData || (!tickets.length ? ticket.qrCodeData : "");
   // A real ticket code is a short token. Some records carry the payment invoice's
-  // base64 image in this field, which is far too long to encode and is not a ticket code.
-  const qr = typeof rawQr === "string" && rawQr.length <= 1000 && !rawQr.startsWith("data:") ? rawQr : "";
+  // base64 image or miss qrCodeData; fall back to the booking/ticket code so the check-in QR renders reliably.
+  const validTokenQr =
+    typeof rawQr === "string" && rawQr.trim() && rawQr.length <= 1000 && !rawQr.startsWith("data:")
+      ? rawQr.trim()
+      : "";
+  const qr = validTokenQr || (ticket?.status !== "PENDING" && code ? String(code) : "");
   const checkedIn = Boolean(current?.isCheckedIn);
 
   let stateLabel = t("tdValid");

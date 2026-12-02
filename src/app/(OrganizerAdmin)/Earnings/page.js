@@ -221,7 +221,7 @@ function Page() {
   const [payoutResult, setPayoutResult] = useState(null);
   const [bankOpen, setBankOpen] = useState(false);
   const [txOpen, setTxOpen] = useState(null);
-  const [minPayout, setMinPayout] = useState(1000);
+  const [minPayout, setMinPayout] = useState(10000);
 
   const fetchEarnings = useCallback(async () => {
     try {
@@ -240,7 +240,7 @@ function Page() {
           total: Number(res.data.totalBalance ?? res.data.payoutBalance ?? 0),
         });
         setBankAccounts(Array.isArray(res.data.bankAccounts) ? res.data.bankAccounts : []);
-        if (res.data.minPayout) setMinPayout(Number(res.data.minPayout));
+        if (res.data.minPayout) setMinPayout(Math.max(10000, Number(res.data.minPayout) || 10000));
         if (res.data.analytics) {
           setAnalytics({
             earnings: Number(res.data.analytics.earnings || 0),

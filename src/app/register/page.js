@@ -493,7 +493,7 @@ function RegisterForm() {
                 <div>
                   <div className={`lg-phone-wrap ${customerErrors.contactNumber ? "has-error" : ""}`}>
                     <PhoneInput
-                      country={"us"}
+                      country={"mn"}
                       value={customerData.contactNumber}
                       onChange={(phone) => handlePhoneChange("+" + phone, "Customer")}
                       inputClass="form-control w-100"
@@ -648,7 +648,7 @@ function RegisterForm() {
                 <div>
                   <div className={`lg-phone-wrap ${organizerErrors.contactNumber ? "has-error" : ""}`}>
                     <PhoneInput
-                      country={"us"}
+                      country={"mn"}
                       value={organizerData.contactNumber}
                       onChange={(phone) => handlePhoneChange("+" + phone, "Organizer")}
                       inputClass="form-control w-100"

@@ -57,7 +57,7 @@ export default function LocationPreviewMap({
   const effectiveUrl =
     googleMapsUrl ||
     (hasCoords
-      ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+      ? `https://www.google.com/maps?q=${lat},${lng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
           effectiveQuery || "Ulaanbaatar, Mongolia"
         )}`);

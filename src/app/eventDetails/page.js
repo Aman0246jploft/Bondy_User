@@ -1039,8 +1039,8 @@ function EventDetailsContent() {
 
   const isVerifiedOrganizer = Boolean(event?.createdBy?.isVerified);
 
-  const googleMapsUrl = event?.venueAddress?.latitude && event?.venueAddress?.longitude
-    ? `https://www.google.com/maps/search/?api=1&query=${event.venueAddress.latitude},${event.venueAddress.longitude}`
+  const googleMapsUrl = eventCoords
+    ? `https://www.google.com/maps?q=${eventCoords.latitude},${eventCoords.longitude}`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullVenue)}`;
 
   return (

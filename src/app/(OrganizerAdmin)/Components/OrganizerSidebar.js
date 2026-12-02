@@ -79,6 +79,12 @@ function NavIcon({ glyph, size = 22 }) {
           <path d="M9.6 15h4.8" />
         </svg>
       );
+    case "heart":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 20.5s-7.5-4.7-7.5-9.8A4.4 4.4 0 0 1 12 7.8a4.4 4.4 0 0 1 7.5 2.9c0 5.1-7.5 9.8-7.5 9.8Z" />
+        </svg>
+      );
     case "profile":
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -222,8 +228,14 @@ export default function OrganizerSidebar({ mobileOpen = false, onCloseMobile }) 
       href: "/MyTicketsOrganiser",
       active:
         pathname.startsWith("/MyTicketsOrganiser") ||
-        pathname.startsWith("/TicketDetailsOrganiser") ||
-        pathname.startsWith("/MyFavoriteOrganiser"),
+        pathname.startsWith("/TicketDetailsOrganiser"),
+    },
+    {
+      id: "favorites",
+      label: isMn ? "Хадгалсан" : "Favorites",
+      glyph: "heart",
+      href: "/MyFavoriteOrganiser",
+      active: pathname.startsWith("/MyFavoriteOrganiser"),
     },
     {
       id: "profile",

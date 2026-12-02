@@ -377,37 +377,6 @@ export default function BondyFooter() {
         {/* Bottom Bar */}
         <div className="bd-footer-bar">
           <div>© {new Date().getFullYear()} Bondy LLC. {t("allRightsReserved") || "All rights reserved."}</div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-            <button
-              type="button"
-              onClick={() => setLanguage("mn")}
-              style={{
-                border: "none",
-                background: "none",
-                cursor: "pointer",
-                fontWeight: language === "mn" ? "700" : "500",
-                color: language === "mn" ? "var(--bd-teal-400)" : "var(--bd-gray-600)",
-                fontSize: "13px",
-              }}
-            >
-              Монгол
-            </button>
-            <span style={{ color: "var(--bd-border)" }}>·</span>
-            <button
-              type="button"
-              onClick={() => setLanguage("en")}
-              style={{
-                border: "none",
-                background: "none",
-                cursor: "pointer",
-                fontWeight: language === "en" ? "700" : "500",
-                color: language === "en" ? "var(--bd-teal-400)" : "var(--bd-gray-600)",
-                fontSize: "13px",
-              }}
-            >
-              English
-            </button>
-          </div>
         </div>
       </div>
     </footer>
