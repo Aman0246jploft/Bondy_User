@@ -216,7 +216,7 @@ export default function BondyHeader() {
         <div className="bd-header-right">
           {/* BECOME AN ORGANIZER (hidden when logged in as organizer) */}
           {!isOrganizer && (
-            <Link href="/register?role=organizer" className="bd-desk bd-become-organizer">
+            <Link href={userProfile ? "/#partner" : "/register?role=organizer"} className="bd-desk bd-become-organizer">
               {t("becomeAnOrganizer") || "Become an organizer"}
             </Link>
           )}
@@ -349,7 +349,7 @@ export default function BondyHeader() {
 
           {!isOrganizer && (
             <Link
-              href="/register?role=organizer"
+              href={userProfile ? "/#partner" : "/register?role=organizer"}
               className="bd-mob-link highlight"
               onClick={() => setIsMenuOpen(false)}
             >
