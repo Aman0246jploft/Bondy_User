@@ -12,6 +12,17 @@ export default function LocationManager() {
         const handleLocationUpdate = async () => {
             if (!("geolocation" in navigator)) return;
 
+            if (navigator.permissions && typeof navigator.permissions.query === "function") {
+                try {
+                    const perm = await navigator.permissions.query({ name: "geolocation" });
+                    if (perm.state !== "granted") return;
+                } catch (_) {
+                    return;
+                }
+            } else {
+                return;
+            }
+
             const sessionUpdated = sessionStorage.getItem("location_synced");
             const cachedCoords = sessionStorage.getItem("user_coords");
             if (sessionUpdated && cachedCoords) return;
