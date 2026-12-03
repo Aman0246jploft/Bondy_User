@@ -51,7 +51,7 @@ async function getInitialHomeData() {
     heroSlides,
     eventsStartingSoon: soonEvts,
     coursesStartingSoon: crsRaw.map(mapCourse),
-    weekendEvents: wkEvts.length > 0 ? wkEvts : soonEvts.slice(0, 6),
+    weekendEvents: wkEvts,
     organizers: orgRaw.slice(0, 8).map(mapOrganizer),
   };
 }
