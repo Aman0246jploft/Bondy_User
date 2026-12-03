@@ -118,7 +118,7 @@ function HeroSlideBg({ src, alt = "", priority = false }) {
         fill
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
-        quality={65}
+        quality={60}
         sizes="(max-width: 640px) 420px, (max-width: 768px) 720px, 960px"
         unoptimized={!isOptimizableImageSrc(imgSrc)}
         style={{
@@ -904,6 +904,7 @@ export default function HomeClient({ initialData }) {
   return (
     <div style={{ width: "100%", background: "var(--bd-ink-900)", minHeight: "100vh", overflowX: "hidden" }}>
       <Header />
+      <main>
 
       {/* ════ HERO CAROUSEL — events marked "Add to Slider" by admin ════════ */}
       <section id="top" data-screen-label="Hero" style={{ padding: "clamp(16px,1.8vw,24px) 0 clamp(30px,3.2vw,42px)" }}>
@@ -1287,6 +1288,7 @@ export default function HomeClient({ initialData }) {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
