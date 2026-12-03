@@ -50,19 +50,6 @@ export default function GlobalLoader({ fullScreen = true, message = "" }) {
             filter: "drop-shadow(0 0 16px rgba(35, 173, 164, 0.45))",
           }}
         />
-
-        {message && (
-          <p
-            style={{
-              marginTop: 16,
-              fontSize: 14,
-              color: "var(--bd-gray-400, #9ca3af)",
-              fontWeight: 500,
-            }}
-          >
-            {message}
-          </p>
-        )}
       </div>
     </div>
   );
