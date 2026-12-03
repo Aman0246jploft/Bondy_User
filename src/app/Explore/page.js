@@ -44,10 +44,10 @@ function formatEventDateText(startDate, startTime, lang) {
   const enDayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const enMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  const m = d.getMonth() + 1;
-  const dateNum = d.getDate();
-  const dayIdx = d.getDay();
-  const timeStr = startTime || `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  const m = d.getUTCMonth() + 1;
+  const dateNum = d.getUTCDate();
+  const dayIdx = d.getUTCDay();
+  const timeStr = startTime || `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 
   if (lang === "mn") {
     return `${m}-р сарын ${dateNum}, ${mnDayNames[dayIdx]} · ${timeStr}`;
