@@ -1524,8 +1524,13 @@ function EventDetailsContent() {
                     {event.venueName || "UB Palace"}
                   </b>
                   <span style={{ fontSize: 14, lineHeight: 1.5, color: "var(--bd-gray-500)" }}>
-                    {event.venueAddress?.address || "Чингэлтэй дүүрэг, Улаанбаатар"}<br />
-                    {event.venueAddress?.city ? `${event.venueAddress.city}, ` : ""}Монгол Улс
+                    {event.venueAddress?.address || "Чингэлтэй дүүрэг, Улаанбаатар"}
+                    {(event.venueAddress?.city || event.venueAddress?.country) && (
+                      <>
+                        <br />
+                        {[event.venueAddress?.city, event.venueAddress?.country].filter(Boolean).join(", ")}
+                      </>
+                    )}
                   </span>
                   {realDistanceKm != null && (
                     <span style={{ fontSize: 14, fontWeight: 600, color: "var(--acc-bright)" }}>
