@@ -68,7 +68,7 @@ main:has(> .on-page) {
   gap: 7px;
   overflow-x: auto;
   padding-bottom: 0;
-  margin-bottom: 0;
+  margin-bottom: 14px;
   scrollbar-width: none;
 }
 
