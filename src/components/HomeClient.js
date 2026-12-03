@@ -746,7 +746,7 @@ export default function HomeClient({ initialData }) {
           ? (weekendRes.value?.data?.data || weekendRes.value?.data)?.events || []
           : [];
         const wkEvts = wkRaw.map(mapEvent);
-        setWeekendEvents(wkEvts.length > 0 ? wkEvts : soonEvts.slice(0, 6));
+        setWeekendEvents(wkEvts);
 
         const orgRaw = orgRes.status === "fulfilled"
           ? (orgRes.value?.data?.data?.organizers || orgRes.value?.data?.organizers || [])
