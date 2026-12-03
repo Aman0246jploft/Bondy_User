@@ -140,8 +140,9 @@ export default function BondyFooter() {
       return;
     }
 
-    // Smooth scroll for #partner
-    if (href === "/#partner" || href === "#partner") {
+    // Smooth scroll for #partner (and Become an organizer when already logged in)
+    const isLoggedIn = typeof window !== "undefined" && Boolean(localStorage.getItem("token"));
+    if (href === "/#partner" || href === "#partner" || (isLoggedIn && href.includes("role=organizer"))) {
       e.preventDefault();
       if (typeof window !== "undefined") {
         if (window.location.pathname === "/") {
