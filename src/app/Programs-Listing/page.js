@@ -41,8 +41,8 @@ function formatCourseDateText(startDate, lang) {
   if (isNaN(d.getTime())) return lang === "mn" ? "Тун удахгүй" : "Coming Soon";
 
   const enMonthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const m = d.getMonth() + 1;
-  const dateNum = d.getDate();
+  const m = d.getUTCMonth() + 1;
+  const dateNum = d.getUTCDate();
 
   if (lang === "mn") {
     return `${m}-р сарын ${dateNum}-нд эхэлнэ`;
