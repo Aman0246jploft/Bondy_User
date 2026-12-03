@@ -287,6 +287,7 @@ function EventEditorContent() {
   const [endTime, setEndTime] = useState("");
   const [venueName, setVenueName] = useState("");
   const [district, setDistrict] = useState(DEFAULT_DISTRICTS[0]);
+  const [venueCountry, setVenueCountry] = useState("");
   const [address, setAddressState] = useState("");
   const setAddress = (value) => setAddressState(String(value ?? "").slice(0, 180));
   const [addrQuery, setAddrQuery] = useState("");
@@ -477,6 +478,9 @@ function EventEditorContent() {
           if (ev.venueAddress.city) {
             setDistrict(ev.venueAddress.city);
           }
+          if (ev.venueAddress.country) {
+            setVenueCountry(ev.venueAddress.country);
+          }
         }
 
         if (ev.tickets && ev.tickets.length > 0) {
@@ -550,6 +554,7 @@ function EventEditorContent() {
     const formatted = placeOrResult.formatted_address || placeOrResult.name || "";
     let detectedDistrict = "";
     let detectedCity = "";
+    let detectedCountry = "";
     let detectedVenue = "";
 
     // 1. Check all address_components for district, city, and venue
@@ -582,6 +587,10 @@ function EventEditorContent() {
 
         if (!detectedCity && (types.includes("locality") || types.includes("administrative_area_level_1"))) {
           detectedCity = cLong;
+        }
+
+        if (!detectedCountry && types.includes("country")) {
+          detectedCountry = cLong;
         }
 
         if (
@@ -633,6 +642,7 @@ function EventEditorContent() {
       address: formatted,
       district: detectedDistrict,
       city: detectedCity || "Улаанбаатар",
+      country: detectedCountry,
       venue: placeOrResult.name || detectedVenue,
     };
   }, [isMn]);
@@ -769,6 +779,9 @@ function EventEditorContent() {
         }
         if (parsed.district) {
           setDistrict(parsed.district);
+        }
+        if (parsed.country !== undefined) {
+          setVenueCountry(parsed.country || "");
         }
         setErrors((prev) => ({ ...prev, address: "" }));
         flashToast(isMn ? "Байршил шинэчлэгдлээ" : "Location updated from the map");
@@ -936,6 +949,7 @@ function EventEditorContent() {
       if (addressInputRef.current) addressInputRef.current.value = nextAddress;
     }
     if (parsed.district) setDistrict(parsed.district);
+    if (parsed.country !== undefined) setVenueCountry(parsed.country || "");
     if (place.geometry?.location) {
       moveMapTo(place.geometry.location.lat(), place.geometry.location.lng());
     }
@@ -1461,7 +1475,7 @@ function EventEditorContent() {
       venueAddress: {
         address: address || "",
         city: district || "Улаанбаатар",
-        country: "Монгол",
+        country: venueCountry || "",
         latitude: lat || 47.9186,
         longitude: lng || 106.9176,
       },

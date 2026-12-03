@@ -1525,12 +1525,17 @@ function EventDetailsContent() {
                   </b>
                   <span style={{ fontSize: 14, lineHeight: 1.5, color: "var(--bd-gray-500)" }}>
                     {event.venueAddress?.address || "Чингэлтэй дүүрэг, Улаанбаатар"}
-                    {(event.venueAddress?.city || event.venueAddress?.country) && (
-                      <>
-                        <br />
-                        {[event.venueAddress?.city, event.venueAddress?.country].filter(Boolean).join(", ")}
-                      </>
-                    )}
+                    {(() => {
+                      const city = event.venueAddress?.city || "";
+                      let country = event.venueAddress?.country || "";
+                      const isBogusMongolia =
+                        /^(монгол|монгол улс|mongolia)$/i.test(country.trim()) &&
+                        eventCoords &&
+                        (eventCoords.latitude < 41 || eventCoords.latitude > 52.5 || eventCoords.longitude < 87 || eventCoords.longitude > 120.5);
+                      if (isBogusMongolia) country = "";
+                      const sub = [city, country].filter(Boolean).join(", ");
+                      return sub ? (<><br />{sub}</>) : null;
+                    })()}
                   </span>
                   {realDistanceKm != null && (
                     <span style={{ fontSize: 14, fontWeight: 600, color: "var(--acc-bright)" }}>
