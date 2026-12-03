@@ -2070,13 +2070,10 @@ function EventEditorContent() {
               </label>
 
               {/* Detailed Description */}
-              <div className="ew-f">
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span className="ew-lb" style={{ margin: 0 }}>
-                    {isMn ? "Дэлгэрэнгүй мэдээлэл" : "Detailed Description"} <i>*</i>
-                  </span>
-                  <span style={{ fontSize: "11px", color: "var(--bd-gray-600)" }}>{longDesc.length} / 2000</span>
-                </div>
+              <label className="ew-f">
+                <span className="ew-lb">
+                  {isMn ? "Дэлгэрэнгүй мэдээлэл" : "Detailed Description"} <i>*</i>
+                </span>
                 <textarea
                   className="ew-ta"
                   style={{ minHeight: "140px" }}
@@ -2114,8 +2111,11 @@ function EventEditorContent() {
                   aria-invalid={Boolean(errors.long)}
                   placeholder={isMn ? "Эвентийн дэлгэрэнгүй мэдээлэл, үйл ажиллагааг тайлбарлана уу" : "Full program details and schedule"}
                 />
-                {errors.long && <span className="ew-er">{errors.long}</span>}
-              </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "4px" }}>
+                  {errors.long ? <span className="ew-er" style={{ margin: 0, fontSize: "12px", lineHeight: 1.35 }}>{errors.long}</span> : <span />}
+                  <span className="ew-count" style={{ margin: 0, marginLeft: "auto", fontSize: "11px", whiteSpace: "nowrap" }}>{longDesc.length} / 2000</span>
+                </div>
+              </label>
             </section>
 
             {/* Right Column */}
