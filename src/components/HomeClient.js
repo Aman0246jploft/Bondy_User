@@ -119,7 +119,7 @@ function HeroSlideBg({ src, alt = "", priority = false }) {
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
         quality={65}
-        sizes="(max-width: 768px) 92vw, 960px"
+        sizes="(max-width: 640px) 420px, (max-width: 768px) 720px, 960px"
         unoptimized={!isOptimizableImageSrc(imgSrc)}
         style={{
           objectFit: isLogo ? "contain" : "cover",
