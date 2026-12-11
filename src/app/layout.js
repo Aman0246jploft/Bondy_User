@@ -22,8 +22,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="mn">
-      <body className={inter.variable}>
+    <html lang="mn" className={inter.variable}>
+      <body>
         <AppToaster />
         <LocationManager />
         <LanguageProvider>
