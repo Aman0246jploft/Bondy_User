@@ -1561,7 +1561,7 @@ select:-webkit-autofill {
   color: #fff;
   background-image: url("/img/event_bg.png");
   padding: 50px 0;
-  font-family: Arial, sans-serif;
+  font-family: var(--bd-font-ui, "Inter", sans-serif);
   overflow: hidden;
   background-size: cover;
   background-repeat: no-repeat;
@@ -5059,7 +5059,7 @@ a.view-map {
 .verified_tag {
   background: #1abc9c;
   color: #fff;
-  font-family: "SF Pro", sans-serif;
+  font-family: var(--bd-font-ui, "Inter", sans-serif);
   font-size: 13px;
   font-weight: 510;
   padding: 4px 10px;
@@ -5072,7 +5072,7 @@ a.view-map {
 .view_details {
   background: #1abc9c;
   color: #fff;
-  font-family: "SF Pro", sans-serif;
+  font-family: var(--bd-font-ui, "Inter", sans-serif);
   font-size: 13px;
   font-weight: 510;
   padding: 4px 10px;

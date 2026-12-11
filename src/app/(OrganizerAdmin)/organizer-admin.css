@@ -12,7 +12,7 @@ body {
   font-weight: normal;
   background: var(--dark-bg) !important;
   color: var(--white);
-  font-family: "Inter", sans-serif !important;
+  font-family: var(--bd-font-ui, "Inter", sans-serif) !important;
 }
 
 .mt-20 {

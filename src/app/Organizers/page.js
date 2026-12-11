@@ -126,7 +126,7 @@ function OrganizersContent() {
         className="bd-h1"
         style={{
           margin: 0,
-          fontFamily: "var(--bd-font-ui, 'Plus Jakarta Sans', sans-serif)",
+          fontFamily: "var(--bd-font-ui, 'Inter', sans-serif)",
           fontSize: "clamp(30px, 3.4vw, 40px)",
           fontWeight: 700,
           lineHeight: 1.06,
@@ -213,7 +213,7 @@ function OrganizersContent() {
               border: "none",
               outline: "none",
               color: "var(--bd-white, #FFFFFF)",
-              fontFamily: "var(--bd-font-ui, 'Plus Jakarta Sans', sans-serif)",
+              fontFamily: "var(--bd-font-ui, 'Inter', sans-serif)",
               fontSize: "15px",
               padding: 0,
             }}
@@ -267,7 +267,7 @@ function OrganizersContent() {
               border: "1px solid var(--acc, #23ADA4)",
               background: "rgba(35, 173, 164, 0.1)",
               color: "var(--bd-white, #FFFFFF)",
-              fontFamily: "var(--bd-font-ui, 'Plus Jakarta Sans', sans-serif)",
+              fontFamily: "var(--bd-font-ui, 'Inter', sans-serif)",
               fontSize: "13.5px",
               fontWeight: 600,
             }}
